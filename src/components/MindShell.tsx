@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   BlockType,
   Card,
@@ -42,6 +42,8 @@ export function MindShell({
 
   const [selectedCard, setSelectedCard] = useState<Card | null>(null);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(24);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     try {
@@ -183,6 +185,31 @@ export function MindShell({
     shuffleSeed,
   ]);
 
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [activeBlock, favoritesOnly, selectedTag, selectedColor, query, sort]);
+
+  const renderedCards = useMemo(
+    () => visibleCards.slice(0, visibleCount),
+    [visibleCards, visibleCount]
+  );
+
+  const hasMoreCards = visibleCount < visibleCards.length;
+
+  useEffect(() => {
+    if (!hasMoreCards || !loadMoreRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisibleCount((prev) => prev + 24);
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    observer.observe(loadMoreRef.current);
+    return () => observer.disconnect();
+  }, [hasMoreCards, visibleCount]);
+
   const hasActiveFilters = Boolean(
     query.trim() ||
       activeBlock !== "all" ||
@@ -310,15 +337,32 @@ export function MindShell({
               </button>
             </div>
           ) : (
-            <MasonryGrid
-              cards={visibleCards}
-              showQuickNote={isAdmin}
-              onQuickSave={handleQuickSave}
-              onSelectCard={setSelectedCard}
-              onToggleFavorite={handleToggleFavorite}
-              onTagClick={setSelectedTag}
-              isAdmin={isAdmin}
-            />
+            <>
+              <MasonryGrid
+                cards={renderedCards}
+                showQuickNote={isAdmin}
+                onQuickSave={handleQuickSave}
+                onSelectCard={setSelectedCard}
+                onToggleFavorite={handleToggleFavorite}
+                onTagClick={setSelectedTag}
+                isAdmin={isAdmin}
+              />
+
+              {hasMoreCards && (
+                <div
+                  ref={loadMoreRef}
+                  className="flex flex-col items-center justify-center gap-2 pb-20 pt-2"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 24)}
+                    className="rounded-full border border-[var(--border-hover)] bg-[var(--bg-surface)] px-5 py-2 text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+                  >
+                    Carregar mais ({renderedCards.length} de {visibleCards.length})
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </main>
 

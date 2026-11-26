@@ -50,6 +50,7 @@ export function Card3D({
             alt={card.title}
             loading="lazy"
             decoding="async"
+            referrerPolicy="no-referrer"
             className="h-full w-full object-cover"
           />
         ) : (

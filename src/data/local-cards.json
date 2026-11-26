@@ -1,5 +1,3560 @@
 [
   {
+    "id": "556d18b5-b2e4-4503-aa8d-25b1226da686",
+    "slug": "eyes-on-the-solar-system",
+    "block_type": "3d",
+    "title": "Eyes on the Solar System",
+    "url": "https://eyes.nasa.gov/apps/solar-system/",
+    "author": "NASA/JPL",
+    "author_handle": null,
+    "summary": "Sistema solar em 3D com planetas, luas e sondas da NASA, navegável no espaço e no tempo.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/eyes-on-the-solar-system/thumb.webp?v=8fbfa429abca461e",
+    "video_loop_url": "https://swipe.alanicolas.com/media/eyes-on-the-solar-system/loop.mp4?v=8fbfa429abca461e",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "ciência",
+      "educacional",
+      "visualização de dados",
+      "espaço",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#090909"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:00.000Z",
+    "updated_at": "2026-10-20T12:00:00.000Z"
+  },
+  {
+    "id": "013e6b7d-075e-4687-a580-33099c7dd122",
+    "slug": "polygon-shredder",
+    "block_type": "3d",
+    "title": "Polygon Shredder",
+    "url": "https://www.clicktorelease.com/code/polygon-shredder/",
+    "author": "Jaume Sanchez",
+    "author_handle": null,
+    "summary": "Milhares de cubos movidos por um campo de ruído calculado na GPU, formando um fluxo contínuo que segue o cursor.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/polygon-shredder/thumb.webp?v=98dc35d03dc6893b",
+    "video_loop_url": "https://swipe.alanicolas.com/media/polygon-shredder/loop.mp4?v=98dc35d03dc6893b",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "partículas",
+      "motion para jogos",
+      "shader",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#2f2e2c"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:01.000Z",
+    "updated_at": "2026-10-20T12:00:01.000Z"
+  },
+  {
+    "id": "70a25f7f-e5b8-417d-b17d-901473658d2d",
+    "slug": "my-room-in-3d",
+    "block_type": "3d",
+    "title": "My Room in 3D",
+    "url": "https://my-room-in-3d.vercel.app/",
+    "author": "Bruno Simon",
+    "author_handle": null,
+    "summary": "Quarto modelado em 3D com iluminação pré-calculada, para girar e explorar com o mouse.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/my-room-in-3d/thumb.webp?v=9ed98b80d1374b55",
+    "video_loop_url": "https://swipe.alanicolas.com/media/my-room-in-3d/loop.mp4?v=9ed98b80d1374b55",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "projetos",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#151518",
+      "#683038",
+      "#55324b"
+    ],
+    "color_buckets": [
+      "dark",
+      "red",
+      "pink"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:02.000Z",
+    "updated_at": "2026-10-20T12:00:02.000Z"
+  },
+  {
+    "id": "29d55f6d-853c-4b17-bfc9-aa5a3551f5b0",
+    "slug": "webgl-fluid-simulation",
+    "block_type": "3d",
+    "title": "WebGL Fluid Simulation",
+    "url": "https://paveldogreat.github.io/WebGL-Fluid-Simulation/",
+    "author": "Pavel Dobryakov",
+    "author_handle": null,
+    "summary": "Simulação de fluido em tempo real: cada clique ou arraste espalha tinta colorida que gira, se mistura e se dissipa na tela.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/webgl-fluid-simulation/thumb.webp?v=392fb3e52a1f0352",
+    "video_loop_url": "https://swipe.alanicolas.com/media/webgl-fluid-simulation/loop.mp4?v=392fb3e52a1f0352",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "simulação",
+      "motion para jogos",
+      "shader",
+      "água e fluidos",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#171b1a",
+      "#1c2d2f",
+      "#273244"
+    ],
+    "color_buckets": [
+      "dark",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:03.000Z",
+    "updated_at": "2026-10-20T12:00:03.000Z"
+  },
+  {
+    "id": "0a2f9263-e9d1-4c36-963d-59e5a98af1f8",
+    "slug": "planet",
+    "block_type": "3d",
+    "title": "Planet",
+    "url": "https://oskarstalberg.com/game/planet/planet.html",
+    "author": "Oskar Stålberg",
+    "author_handle": null,
+    "summary": "Pequeno planeta em que você clica para construir terreno e casas, com encaixe procedural. Precursor do Townscaper.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/planet/thumb.webp?v=501f7d499636b864",
+    "video_loop_url": "https://swipe.alanicolas.com/media/planet/loop.mp4?v=501f7d499636b864",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "ferramenta",
+      "procedural",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#1c2a3a"
+    ],
+    "color_buckets": [
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:04.000Z",
+    "updated_at": "2026-10-20T12:00:04.000Z"
+  },
+  {
+    "id": "ebb8affb-3946-4a2e-a260-28b56a8dcc51",
+    "slug": "webgl-water",
+    "block_type": "3d",
+    "title": "WebGL Water",
+    "url": "https://madebyevan.com/webgl-water/",
+    "author": "Evan Wallace",
+    "author_handle": null,
+    "summary": "Piscina com água simulada, cáusticas e uma bola com física: arraste para criar ondas e mudar a gravidade.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/webgl-water/thumb.webp?v=580050b7b8143158",
+    "video_loop_url": "https://swipe.alanicolas.com/media/webgl-water/loop.mp4?v=580050b7b8143158",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "simulação",
+      "educacional",
+      "física",
+      "shader",
+      "água e fluidos",
+      "óptica",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#090909",
+      "#346d7b"
+    ],
+    "color_buckets": [
+      "dark",
+      "cyan"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:05.000Z",
+    "updated_at": "2026-10-20T12:00:05.000Z"
+  },
+  {
+    "id": "9b9d60e9-2f1f-47c2-9987-497415cf2add",
+    "slug": "waves",
+    "block_type": "3d",
+    "title": "Waves",
+    "url": "https://david.li/waves/",
+    "author": "David Li",
+    "author_handle": null,
+    "summary": "Oceano em tempo real simulado com FFT: ajuste vento e escolha e gire a câmera.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/waves/thumb.webp?v=8ba2355df93e0f2e",
+    "video_loop_url": "https://swipe.alanicolas.com/media/waves/loop.mp4?v=8ba2355df93e0f2e",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "simulação",
+      "educacional",
+      "shader",
+      "água e fluidos",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#fdfdfe",
+      "#264b66"
+    ],
+    "color_buckets": [
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:06.000Z",
+    "updated_at": "2026-10-20T12:00:06.000Z"
+  },
+  {
+    "id": "a49181f4-e233-427b-8988-3cb341b386cd",
+    "slug": "humanome",
+    "block_type": "3d",
+    "title": "Humanome",
+    "url": "https://humanome.co/",
+    "author": "Humanome",
+    "author_handle": null,
+    "summary": "Atlas 3D do corpo humano: ligue e desligue esqueleto, sistemas e órgãos, clique nas partes e busque condições em tempo real.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/humanome/thumb.webp?v=463f0c615f3a43b6",
+    "video_loop_url": "https://swipe.alanicolas.com/media/humanome/loop.mp4?v=463f0c615f3a43b6",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "ciência",
+      "educacional",
+      "visualização de dados",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#151922",
+      "#1a1b20"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:07.000Z",
+    "updated_at": "2026-10-20T12:00:07.000Z"
+  },
+  {
+    "id": "3e464a89-118e-41f2-af23-11a923e3ebd2",
+    "slug": "gigacity",
+    "block_type": "3d",
+    "title": "Gigacity",
+    "url": "https://sael.net/gigacity/",
+    "author": "sael.net",
+    "author_handle": null,
+    "summary": "Cidade gigante procedural em WebGPU.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/gigacity/thumb.webp?v=95a4d7bf3fcd57c2",
+    "video_loop_url": "https://swipe.alanicolas.com/media/gigacity/loop.mp4?v=95a4d7bf3fcd57c2",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "projetos",
+      "procedural",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "WebGPU"
+    ],
+    "colors": [
+      "#14151a"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:08.000Z",
+    "updated_at": "2026-10-20T12:00:08.000Z"
+  },
+  {
+    "id": "8360e4ee-cbfd-4790-a328-de144ed2748a",
+    "slug": "cycle",
+    "block_type": "3d",
+    "title": "Cycle",
+    "url": "https://cycle.ui8.dev/",
+    "author": "Robot Global FZCO",
+    "author_handle": null,
+    "summary": "Pedalar por uma rua gerada de forma procedural.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/cycle/thumb.webp?v=097c5e8ba40f6690",
+    "video_loop_url": "https://swipe.alanicolas.com/media/cycle/loop.mp4?v=097c5e8ba40f6690",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "projetos",
+      "procedural",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#14151a"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:09.000Z",
+    "updated_at": "2026-10-20T12:00:09.000Z"
+  },
+  {
+    "id": "fb6de7d9-2805-4bd5-9f28-250a59e8a735",
+    "slug": "castle-of-castles",
+    "block_type": "3d",
+    "title": "Castle of Castles",
+    "url": "https://nintendo-on-tech.pages.dev",
+    "author": "Erik Sombroek",
+    "author_handle": null,
+    "summary": "Castelo renderizado ao vivo em WebGPU.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/castle-of-castles/thumb.webp?v=d4405b13549c330a",
+    "video_loop_url": "https://swipe.alanicolas.com/media/castle-of-castles/loop.mp4?v=d4405b13549c330a",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "motion para jogos",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "WebGPU",
+      "TSL"
+    ],
+    "colors": [
+      "#adb1a6",
+      "#b65128",
+      "#5eb8f7"
+    ],
+    "color_buckets": [
+      "light",
+      "red",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:10.000Z",
+    "updated_at": "2026-10-20T12:00:10.000Z"
+  },
+  {
+    "id": "2d0fc452-b577-4604-87e7-4ae414e9d45a",
+    "slug": "cd-rainbow",
+    "block_type": "3d",
+    "title": "CD Rainbow Diffraction",
+    "url": "https://jingfu.design/work/cd",
+    "author": "Jingfu",
+    "author_handle": null,
+    "summary": "Shader físico de difração de CD em TSL.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/cd-rainbow/thumb.webp?v=e536f3c26aa52905",
+    "video_loop_url": "https://swipe.alanicolas.com/media/cd-rainbow/loop.mp4?v=e536f3c26aa52905",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "shader",
+      "projetos",
+      "óptica",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "TSL"
+    ],
+    "colors": [
+      "#17181e",
+      "#212431"
+    ],
+    "color_buckets": [
+      "dark",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:11.000Z",
+    "updated_at": "2026-10-20T12:00:11.000Z"
+  },
+  {
+    "id": "9c4ab37d-3024-4fd3-a55b-c136f7564118",
+    "slug": "raspberry",
+    "block_type": "3d",
+    "title": "Raspberry",
+    "url": "https://raspberry.luruke.com",
+    "author": "luruke",
+    "author_handle": null,
+    "summary": "Cena WebGPU/TSL do luruke.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/raspberry/thumb.webp?v=c8663b274b414598",
+    "video_loop_url": "https://swipe.alanicolas.com/media/raspberry/loop.mp4?v=c8663b274b414598",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "projetos",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "WebGPU",
+      "TSL"
+    ],
+    "colors": [
+      "#020101",
+      "#932628"
+    ],
+    "color_buckets": [
+      "dark",
+      "red"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:12.000Z",
+    "updated_at": "2026-10-20T12:00:12.000Z"
+  },
+  {
+    "id": "6ce14e08-4317-48bd-87b2-ab36bce0082f",
+    "slug": "clouds",
+    "block_type": "3d",
+    "title": "Clouds",
+    "url": "https://clouds-in-motion.pages.dev/",
+    "author": "clouds-in-motion.pages.dev",
+    "author_handle": null,
+    "summary": "Atmosfera interativa com nuvens volumétricas e tempestade.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/clouds/thumb.webp?v=9f9a7375ec088c82",
+    "video_loop_url": "https://swipe.alanicolas.com/media/clouds/loop.mp4?v=9f9a7375ec088c82",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "simulação",
+      "shader",
+      "motion para jogos",
+      "natureza",
+      "animação procedural",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#8faec7"
+    ],
+    "color_buckets": [
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:13.000Z",
+    "updated_at": "2026-10-20T12:00:13.000Z"
+  },
+  {
+    "id": "18bc145b-e1ef-455b-ad98-751dc49ab2a2",
+    "slug": "river-bend",
+    "block_type": "3d",
+    "title": "River Bend",
+    "url": "https://sael.net/river-bend/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Laboratório para ver um rio mudar de curso.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/river-bend/thumb.webp?v=be4665d2b0079fdb",
+    "video_loop_url": "https://swipe.alanicolas.com/media/river-bend/loop.mp4?v=be4665d2b0079fdb",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "simulação",
+      "ciência",
+      "educacional",
+      "física",
+      "água e fluidos",
+      "natureza",
+      "geografia",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#575751",
+      "#ad9b80",
+      "#36526d"
+    ],
+    "color_buckets": [
+      "dark",
+      "orange",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:14.000Z",
+    "updated_at": "2026-10-20T12:00:14.000Z"
+  },
+  {
+    "id": "eac027ff-612e-4b83-8194-ff4377c395cd",
+    "slug": "earthquake-tower",
+    "block_type": "3d",
+    "title": "Earthquake Tower",
+    "url": "https://sael.net/earthquake-tower/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Ajustar como uma torre balança durante um terremoto.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/earthquake-tower/thumb.webp?v=aeb79265e4053ec1",
+    "video_loop_url": "https://swipe.alanicolas.com/media/earthquake-tower/loop.mp4?v=aeb79265e4053ec1",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "simulação",
+      "ciência",
+      "educacional",
+      "física",
+      "arquitetura",
+      "geografia",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#514b52",
+      "#7a604b",
+      "#313b4f"
+    ],
+    "color_buckets": [
+      "dark",
+      "orange",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:15.000Z",
+    "updated_at": "2026-10-20T12:00:15.000Z"
+  },
+  {
+    "id": "2e33da43-58ca-46e9-a079-146238d5a443",
+    "slug": "the-very-small-spa",
+    "block_type": "3d",
+    "title": "The Very Small Spa",
+    "url": "https://flyspa.anshu.dev/",
+    "author": "@anshuc",
+    "author_handle": "@anshuc",
+    "summary": "Um pequeno resort interativo para moscas, ligado a uma simulação neural local do MaleCNS.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/the-very-small-spa/thumb.webp?v=ccc278c933eaf08f",
+    "video_loop_url": "https://swipe.alanicolas.com/media/the-very-small-spa/loop.mp4?v=ccc278c933eaf08f",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "simulação",
+      "ciência",
+      "educacional",
+      "natureza",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#a5a176",
+      "#d2ba8d",
+      "#d3d5c9"
+    ],
+    "color_buckets": [
+      "yellow",
+      "orange",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:16.000Z",
+    "updated_at": "2026-10-20T12:00:16.000Z"
+  },
+  {
+    "id": "1c88d72c-e547-426f-a0cf-1dae2739b888",
+    "slug": "rainy-worlds",
+    "block_type": "3d",
+    "title": "Rainy Worlds",
+    "url": "https://rainyworlds.com/",
+    "author": "mkcuriosity",
+    "author_handle": null,
+    "summary": "Seis mundos chuvosos para percorrer no navegador: floresta, promontório, estrada à noite, cânion de bicicleta, campo de trigo e passo de montanha.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/rainy-worlds/thumb.webp?v=6bbe450b1ae624cb",
+    "video_loop_url": "https://swipe.alanicolas.com/media/rainy-worlds/loop.mp4?v=6bbe450b1ae624cb",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "projetos",
+      "natureza",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#1f2323",
+      "#0e1611"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:17.000Z",
+    "updated_at": "2026-10-20T12:00:17.000Z"
+  },
+  {
+    "id": "5ea647a6-1637-4c67-84a1-f791f3f445a0",
+    "slug": "komorebi",
+    "block_type": "3d",
+    "title": "Komorebi",
+    "url": "https://water-opus.vercel.app/",
+    "author": "@buildwithsid",
+    "author_handle": "@buildwithsid",
+    "summary": "Água para brincar, em tempo real no navegador.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/komorebi/thumb.webp?v=f3889a5e34709418",
+    "video_loop_url": "https://swipe.alanicolas.com/media/komorebi/loop.mp4?v=f3889a5e34709418",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "simulação",
+      "shader",
+      "motion para jogos",
+      "água e fluidos",
+      "natureza",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#8aa65c",
+      "#1ba8b0",
+      "#b2b574"
+    ],
+    "color_buckets": [
+      "green",
+      "cyan",
+      "yellow"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:18.000Z",
+    "updated_at": "2026-10-20T12:00:18.000Z"
+  },
+  {
+    "id": "9fdcbe9e-75ea-4672-8206-34834a0c653b",
+    "slug": "the-ai-office",
+    "block_type": "3d",
+    "title": "The AI Office",
+    "url": "https://sael.net/ai-office/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Escritório em que cada mesa é um modelo de IA real: cinco salas, cinco benchmarks ao vivo e uma tarefa passada de mesa em mesa.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/the-ai-office/thumb.webp?v=331ed06669182c8e",
+    "video_loop_url": "https://swipe.alanicolas.com/media/the-ai-office/loop.mp4?v=331ed06669182c8e",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "projetos",
+      "arquitetura",
+      "visualização de dados",
+      "3d"
+    ],
+    "stack": [
+      "Web"
+    ],
+    "colors": [
+      "#6d5a69",
+      "#c6a99a",
+      "#9a838a"
+    ],
+    "color_buckets": [
+      "dark",
+      "orange",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:19.000Z",
+    "updated_at": "2026-10-20T12:00:19.000Z"
+  },
+  {
+    "id": "4c6f51df-95fc-454c-8d51-73a4bd7e2cb6",
+    "slug": "ai-race",
+    "block_type": "3d",
+    "title": "AI Race",
+    "url": "https://airace.lol/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Corrida de desenho animado em que cada carro é um laboratório de IA: lançamentos, preços e benchmarks decidem a posição, atualizados a cada 6 horas.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/ai-race/thumb.webp?v=84457dd48c5bb4bf",
+    "video_loop_url": "https://swipe.alanicolas.com/media/ai-race/loop.mp4?v=84457dd48c5bb4bf",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "projetos",
+      "visualização de dados",
+      "3d"
+    ],
+    "stack": [
+      "Web"
+    ],
+    "colors": [
+      "#8f9fb2",
+      "#929aa1",
+      "#5c5e5f"
+    ],
+    "color_buckets": [
+      "blue",
+      "light",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:20.000Z",
+    "updated_at": "2026-10-20T12:00:20.000Z"
+  },
+  {
+    "id": "5f76997b-c7eb-4733-94c1-426b817ab89e",
+    "slug": "aura-valley",
+    "block_type": "3d",
+    "title": "Aura Valley",
+    "url": "https://gg-shifro.vercel.app/",
+    "author": "gg-shifro",
+    "author_handle": null,
+    "summary": "Direção livre num vale de 16 km² ao pôr do sol, em mundo aberto com visual realista.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/aura-valley/thumb.webp?v=57351926842c99a8",
+    "video_loop_url": "https://swipe.alanicolas.com/media/aura-valley/loop.mp4?v=57351926842c99a8",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "motion para jogos",
+      "natureza",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#212221",
+      "#324218",
+      "#486290"
+    ],
+    "color_buckets": [
+      "dark",
+      "green",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:21.000Z",
+    "updated_at": "2026-10-20T12:00:21.000Z"
+  },
+  {
+    "id": "858d9412-c9b9-4737-93e0-7a8990b61cee",
+    "slug": "the-plane-of-focus",
+    "block_type": "3d",
+    "title": "The Plane of Focus",
+    "url": "https://sael.net/plane-of-focus/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Uma lente aberta: girar o anel de foco e ver o plano em que a foto fica nítida passar por um mundo em miniatura.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/the-plane-of-focus/thumb.webp?v=daf9b85f7b885048",
+    "video_loop_url": "https://swipe.alanicolas.com/media/the-plane-of-focus/loop.mp4?v=daf9b85f7b885048",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "ciência",
+      "educacional",
+      "óptica",
+      "3d"
+    ],
+    "stack": [
+      "Web"
+    ],
+    "colors": [
+      "#29282a",
+      "#38281a",
+      "#222a35"
+    ],
+    "color_buckets": [
+      "dark",
+      "orange",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:22.000Z",
+    "updated_at": "2026-10-20T12:00:22.000Z"
+  },
+  {
+    "id": "593e6809-66d4-4aa8-8277-39c9d17c5ce1",
+    "slug": "orbital-garden",
+    "block_type": "3d",
+    "title": "Orbital Garden",
+    "url": "https://orbital-garden-one.vercel.app/",
+    "author": "orbital-garden",
+    "author_handle": null,
+    "summary": "Arte generativa para tocar: 48.000 pontos de luz passam entre flor, anel gravitacional e galáxia espiral.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/orbital-garden/thumb.webp?v=61e50501852ae5a3",
+    "video_loop_url": "https://swipe.alanicolas.com/media/orbital-garden/loop.mp4?v=61e50501852ae5a3",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "partículas",
+      "motion para jogos",
+      "procedural",
+      "animação procedural",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#101a1c",
+      "#121a1c"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:23.000Z",
+    "updated_at": "2026-10-20T12:00:23.000Z"
+  },
+  {
+    "id": "63d2328f-ee3c-4812-9815-e6efdf701c25",
+    "slug": "tumble",
+    "block_type": "3d",
+    "title": "TUMBLE",
+    "url": "https://grass-world-meadow.netlify.app/",
+    "author": "awakewithai.com",
+    "author_handle": null,
+    "summary": "Prado gerado para caminhar: montar nas criaturas, voar sobre as ilhas e nadar nos lagos, com meio milhão de folhas de grama.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/tumble/thumb.webp?v=798bfcf660cb6fb4",
+    "video_loop_url": "https://swipe.alanicolas.com/media/tumble/loop.mp4?v=798bfcf660cb6fb4",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "simulação",
+      "motion para jogos",
+      "natureza",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "WebGL2"
+    ],
+    "colors": [
+      "#b7cbe5",
+      "#3a4425",
+      "#4d574f"
+    ],
+    "color_buckets": [
+      "blue",
+      "green",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:24.000Z",
+    "updated_at": "2026-10-20T12:00:24.000Z"
+  },
+  {
+    "id": "291ff374-e166-48f9-a28e-379c5892f205",
+    "slug": "tokyo-disneysea",
+    "block_type": "3d",
+    "title": "Tokyo DisneySea",
+    "url": "https://3dscenes.qualityf2p.workers.dev/tokyo-disneysea",
+    "author": "qualityf2p",
+    "author_handle": null,
+    "summary": "Miniatura viva de Tokyo DisneySea: oito portos, trenzinhos e mil luzes para explorar.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/tokyo-disneysea/thumb.webp?v=c9540c3d02fa750b",
+    "video_loop_url": "https://swipe.alanicolas.com/media/tokyo-disneysea/loop.mp4?v=c9540c3d02fa750b",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "projetos",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "Rust",
+      "WebGPU"
+    ],
+    "colors": [
+      "#0b1648",
+      "#4c464e",
+      "#704247"
+    ],
+    "color_buckets": [
+      "blue",
+      "dark",
+      "red"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:25.000Z",
+    "updated_at": "2026-10-20T12:00:25.000Z"
+  },
+  {
+    "id": "bbb79e4a-b21d-482e-a016-9c456162c840",
+    "slug": "dystopia",
+    "block_type": "3d",
+    "title": "DYSTOPIA",
+    "url": "https://dystopia-noir.netlify.app/",
+    "author": "dystopia-noir.netlify.app",
+    "author_handle": null,
+    "summary": "Pilotar a patrulha SABLE por uma megacidade noir sob chuva e soltar o drone KITE para olhar as janelas acesas. WebGPU em tempo real.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/dystopia/thumb.webp?v=b3c08486a618bb44",
+    "video_loop_url": "https://swipe.alanicolas.com/media/dystopia/loop.mp4?v=b3c08486a618bb44",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "motion para jogos",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "WebGPU",
+      "Rapier"
+    ],
+    "colors": [
+      "#362f2e",
+      "#322422",
+      "#68564e"
+    ],
+    "color_buckets": [
+      "dark",
+      "red",
+      "orange"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:26.000Z",
+    "updated_at": "2026-10-20T12:00:26.000Z"
+  },
+  {
+    "id": "cf865383-8ea4-4202-8bfe-18c844f3795e",
+    "slug": "verdant-forest",
+    "block_type": "3d",
+    "title": "Verdant Forest",
+    "url": "https://verdant-forest.lexn8.chatgpt.site/",
+    "author": "lexn8",
+    "author_handle": null,
+    "summary": "Floresta temperada viva para explorar em tempo real.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/verdant-forest/thumb.webp?v=6487639fd9607343",
+    "video_loop_url": "https://swipe.alanicolas.com/media/verdant-forest/loop.mp4?v=6487639fd9607343",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "motion para jogos",
+      "natureza",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#22361e",
+      "#445044"
+    ],
+    "color_buckets": [
+      "green",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-20T12:00:27.000Z",
+    "updated_at": "2026-10-20T12:00:27.000Z"
+  },
+  {
+    "id": "5c4eb73d-ece5-45df-b272-dab8ffec52a0",
+    "slug": "fluid-paint",
+    "block_type": "3d",
+    "title": "Fluid Paint",
+    "url": "https://david.li/paint/",
+    "author": "David Li",
+    "author_handle": null,
+    "summary": "Pintura interativa com cerdas simuladas, mistura de tinta e controles de fluidez, tamanho de pincel e cor.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/fluid-paint/thumb.webp?v=6740f66d5cf3d273",
+    "video_loop_url": "https://swipe.alanicolas.com/media/fluid-paint/loop.mp4?v=6740f66d5cf3d273",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "ferramenta",
+      "simulação",
+      "shader",
+      "água e fluidos",
+      "desenho e pintura",
+      "3d"
+    ],
+    "stack": [
+      "WebGL",
+      "GLSL"
+    ],
+    "colors": [
+      "#f4f4f3",
+      "#b6bab3",
+      "#5b7055"
+    ],
+    "color_buckets": [
+      "light",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:28.000Z",
+    "updated_at": "2026-10-21T12:00:28.000Z"
+  },
+  {
+    "id": "ceb7aac9-0ee3-4588-91b7-84283b8ff75d",
+    "slug": "fluid-particles",
+    "block_type": "3d",
+    "title": "Fluid Particles",
+    "url": "https://david.li/fluid/",
+    "author": "David Li",
+    "author_handle": null,
+    "summary": "Um volume de partículas responde ao movimento do cursor, com câmera orbital e ajustes de velocidade e fluidez.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/fluid-particles/thumb.webp?v=f418030408b94421",
+    "video_loop_url": "https://swipe.alanicolas.com/media/fluid-particles/loop.mp4?v=f418030408b94421",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "motion para jogos",
+      "simulação",
+      "partículas",
+      "física",
+      "água e fluidos",
+      "3d"
+    ],
+    "stack": [
+      "WebGL",
+      "GLSL"
+    ],
+    "colors": [
+      "#e9e9e9",
+      "#f0f0f0",
+      "#94a2b4"
+    ],
+    "color_buckets": [
+      "light",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:29.000Z",
+    "updated_at": "2026-10-21T12:00:29.000Z"
+  },
+  {
+    "id": "10e317b0-c200-4a74-96c9-93abd4d785ab",
+    "slug": "vortex-spheres",
+    "block_type": "3d",
+    "title": "Vortex Spheres",
+    "url": "https://david.li/vortexspheres/",
+    "author": "David Li",
+    "author_handle": null,
+    "summary": "Vórtices esféricos de partículas se transformam e interagem, com controles de raio, variação e lançamento.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/vortex-spheres/thumb.webp?v=982d4cf22ecd8354",
+    "video_loop_url": "https://swipe.alanicolas.com/media/vortex-spheres/loop.mp4?v=982d4cf22ecd8354",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "motion para jogos",
+      "simulação",
+      "partículas",
+      "física",
+      "3d"
+    ],
+    "stack": [
+      "WebGL",
+      "GLSL"
+    ],
+    "colors": [
+      "#929c93",
+      "#e7e8e7",
+      "#f7f7f7"
+    ],
+    "color_buckets": [
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:30.000Z",
+    "updated_at": "2026-10-21T12:00:30.000Z"
+  },
+  {
+    "id": "5ac8c7c1-5bf6-4bbf-9ef2-ed530d227cee",
+    "slug": "volumetric-particle-flow",
+    "block_type": "3d",
+    "title": "Volumetric Particle Flow",
+    "url": "https://david.li/flow/",
+    "author": "David Li",
+    "author_handle": null,
+    "summary": "Fluxo volumétrico de partículas com ajustes de quantidade, velocidade, turbulência e cor.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/volumetric-particle-flow/thumb.webp?v=460d8409bd00e58a",
+    "video_loop_url": "https://swipe.alanicolas.com/media/volumetric-particle-flow/loop.mp4?v=460d8409bd00e58a",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "motion para jogos",
+      "simulação",
+      "partículas",
+      "shader",
+      "3d"
+    ],
+    "stack": [
+      "WebGL",
+      "GLSL"
+    ],
+    "colors": [
+      "#e7e9e7",
+      "#bc9f9f",
+      "#f1f1f1"
+    ],
+    "color_buckets": [
+      "light",
+      "red"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:31.000Z",
+    "updated_at": "2026-10-21T12:00:31.000Z"
+  },
+  {
+    "id": "38d6d3ba-8cc2-42ac-bd9e-529d9d2b4737",
+    "slug": "webgl-path-tracing",
+    "block_type": "3d",
+    "title": "WebGL Path Tracing",
+    "url": "https://madebyevan.com/webgl-path-tracing/",
+    "author": "Evan Wallace",
+    "author_handle": null,
+    "summary": "Experimento de iluminação por path tracing: adicione objetos, mova a luz e compare materiais difusos, espelhados e brilhantes.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/webgl-path-tracing/thumb.webp?v=b0474dabbcf16925",
+    "video_loop_url": "https://swipe.alanicolas.com/media/webgl-path-tracing/loop.mp4?v=b0474dabbcf16925",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "ray tracing",
+      "óptica",
+      "cena 3d",
+      "3d"
+    ],
+    "stack": [
+      "WebGL",
+      "GLSL"
+    ],
+    "colors": [
+      "#637577",
+      "#ffffff",
+      "#cecfa1"
+    ],
+    "color_buckets": [
+      "dark",
+      "light",
+      "yellow"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:32.000Z",
+    "updated_at": "2026-10-21T12:00:32.000Z"
+  },
+  {
+    "id": "795757ae-3317-4d11-9876-f5b6e222ff6c",
+    "slug": "surface-floater",
+    "block_type": "3d",
+    "title": "Surface Floater",
+    "url": "https://surface-floater.lusion.co/",
+    "author": "Lusion",
+    "author_handle": null,
+    "summary": "Partículas contornam uma forma tridimensional e respondem a campos e colisões, com controles de física e pós-processamento.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/surface-floater/thumb.webp?v=269718cc0ed83cfc",
+    "video_loop_url": "https://swipe.alanicolas.com/media/surface-floater/loop.mp4?v=269718cc0ed83cfc",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "partículas",
+      "física",
+      "shader",
+      "cena 3d",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#72fcfd",
+      "#90fcfc",
+      "#76a5b1"
+    ],
+    "color_buckets": [
+      "cyan"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:33.000Z",
+    "updated_at": "2026-10-21T12:00:33.000Z"
+  },
+  {
+    "id": "1cbf6be3-c8b7-434a-a317-3cd6ed0c0ef5",
+    "slug": "space-3d",
+    "block_type": "3d",
+    "title": "Space 3D",
+    "url": "https://tools.wwwtyro.net/space-3d/index.html",
+    "author": "Rye Terrell",
+    "author_handle": null,
+    "summary": "Gerador de céus espaciais com estrelas, nebulosas, seed, resolução e exportação de skybox.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/space-3d/thumb.webp?v=40c1f9358dd435ac",
+    "video_loop_url": "https://swipe.alanicolas.com/media/space-3d/loop.mp4?v=40c1f9358dd435ac",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "ferramenta",
+      "procedural",
+      "espaço",
+      "shader",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#0a0409",
+      "#22121c",
+      "#413744"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:34.000Z",
+    "updated_at": "2026-10-21T12:00:34.000Z"
+  },
+  {
+    "id": "48fe9ba3-6dd2-4955-b3e0-75995ad613e4",
+    "slug": "planet-3d",
+    "block_type": "3d",
+    "title": "Planet 3D",
+    "url": "https://wwwtyro.github.io/planet-3d/",
+    "author": "Rye Terrell",
+    "author_handle": null,
+    "summary": "Gerador de planetas com prévia 3D e parâmetros de textura, relevo, iluminação, emissão e atmosfera editáveis.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/planet-3d/thumb.webp?v=e13cb3db46f173f5",
+    "video_loop_url": "https://swipe.alanicolas.com/media/planet-3d/loop.mp4?v=e13cb3db46f173f5",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "ferramenta",
+      "procedural",
+      "espaço",
+      "shader",
+      "cena 3d",
+      "geografia",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#0d0a0c",
+      "#2e2822",
+      "#553e34"
+    ],
+    "color_buckets": [
+      "dark",
+      "orange"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:35.000Z",
+    "updated_at": "2026-10-21T12:00:35.000Z"
+  },
+  {
+    "id": "fcf5c636-41e5-4f7d-b37e-fd8c98e76eee",
+    "slug": "vixel-editor",
+    "block_type": "3d",
+    "title": "Vixel Editor",
+    "url": "https://wwwtyro.github.io/vixel-editor/",
+    "author": "Rye Terrell",
+    "author_handle": null,
+    "summary": "Editor voxel com iluminação por path tracing e ajustes de cor, rugosidade, metal, transparência e céu.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/vixel-editor/thumb.webp?v=9e8d0c31694c5492",
+    "video_loop_url": "https://swipe.alanicolas.com/media/vixel-editor/loop.mp4?v=9e8d0c31694c5492",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "ferramenta",
+      "ray tracing",
+      "cena 3d",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#575a51",
+      "#343632",
+      "#8a8872"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:36.000Z",
+    "updated_at": "2026-10-21T12:00:36.000Z"
+  },
+  {
+    "id": "06ca5bcb-b189-4ac3-804d-4f7b64e80d11",
+    "slug": "biomes",
+    "block_type": "3d",
+    "title": "Biomes",
+    "url": "https://demo.marpi.pl/biomes/",
+    "author": "Marpi",
+    "author_handle": null,
+    "summary": "Terreno generativo em camadas, com controles de ondas, altura e cores e opção de gerar novas variações.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/biomes/thumb.webp?v=927d4e5a1fa4f666",
+    "video_loop_url": "https://swipe.alanicolas.com/media/biomes/loop.mp4?v=927d4e5a1fa4f666",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "motion para jogos",
+      "procedural",
+      "shader",
+      "natureza",
+      "cena 3d",
+      "geografia",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "WebGL"
+    ],
+    "colors": [
+      "#120918",
+      "#5a3082",
+      "#7354a4"
+    ],
+    "color_buckets": [
+      "dark",
+      "purple"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:37.000Z",
+    "updated_at": "2026-10-21T12:00:37.000Z"
+  },
+  {
+    "id": "2b2153e2-fa83-4a9a-93a3-4a4f3c02742f",
+    "slug": "star-lord-pbr",
+    "block_type": "3d",
+    "title": "Star-Lord · PBR",
+    "url": "https://playcanv.as/p/SA7hVBLt/",
+    "author": "Joachim Coppens · PlayCanvas",
+    "author_handle": null,
+    "summary": "Fan art interativa de um capacete com materiais PBR, câmera orbital e troca de ambientes de iluminação.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/star-lord-pbr/thumb.webp?v=1cc74b762089e88b",
+    "video_loop_url": "https://swipe.alanicolas.com/media/star-lord-pbr/loop.mp4?v=1cc74b762089e88b",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "shader",
+      "óptica",
+      "cena 3d",
+      "3d"
+    ],
+    "stack": [
+      "PlayCanvas",
+      "WebGL"
+    ],
+    "colors": [
+      "#5c3f3f",
+      "#bb8e8a",
+      "#f6e4da"
+    ],
+    "color_buckets": [
+      "red",
+      "orange"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:38.000Z",
+    "updated_at": "2026-10-21T12:00:38.000Z"
+  },
+  {
+    "id": "418b966f-6405-49e7-aa86-2878111aa074",
+    "slug": "seemore",
+    "block_type": "3d",
+    "title": "Seemore",
+    "url": "https://playcanv.as/p/MflWvdTW/",
+    "author": "ARM · PlayCanvas",
+    "author_handle": null,
+    "summary": "Passeio por um ambiente com objetos de materiais variados, luz, sombras e câmera em movimento.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/seemore/thumb.webp?v=71c3e091a77d5027",
+    "video_loop_url": "https://swipe.alanicolas.com/media/seemore/loop.mp4?v=71c3e091a77d5027",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "cena 3d",
+      "arquitetura",
+      "óptica",
+      "3d"
+    ],
+    "stack": [
+      "PlayCanvas",
+      "WebGL"
+    ],
+    "colors": [
+      "#100c08",
+      "#080503",
+      "#201b16"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:39.000Z",
+    "updated_at": "2026-10-21T12:00:39.000Z"
+  },
+  {
+    "id": "b94cb4b6-4d6d-4119-8831-5a53416c3ad7",
+    "slug": "genetic-brick-cars",
+    "block_type": "3d",
+    "title": "Genetic Brick Cars",
+    "url": "https://rednuht.org/genetic_brick_cars/",
+    "author": "red42 · rednuht.org",
+    "author_handle": null,
+    "summary": "Um algoritmo genético monta carros com peças LEGO e seleciona os que avançam mais numa rampa, com parâmetros de mutação e física.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/genetic-brick-cars/thumb.webp?v=caa2ae4027d9f1c8",
+    "video_loop_url": "https://swipe.alanicolas.com/media/genetic-brick-cars/loop.mp4?v=caa2ae4027d9f1c8",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "física",
+      "procedural",
+      "ciência",
+      "visualização de dados",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "Rapier"
+    ],
+    "colors": [
+      "#64854d",
+      "#b7c2a7",
+      "#e2e7e9"
+    ],
+    "color_buckets": [
+      "green",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:40.000Z",
+    "updated_at": "2026-10-21T12:00:40.000Z"
+  },
+  {
+    "id": "81ac8986-9e70-46df-8c65-ca4ef1616009",
+    "slug": "double-slit",
+    "block_type": "3d",
+    "title": "Double Slit",
+    "url": "https://ncase.me/double-slit/",
+    "author": "Nicky Case · Looking Glass Universe",
+    "author_handle": null,
+    "summary": "Visualização de interferência entre duas fontes com ajustes de distância, fase, magnitude e frequência relativa.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/double-slit/thumb.webp?v=54ae9f0dcd2e42d3",
+    "video_loop_url": "https://swipe.alanicolas.com/media/double-slit/loop.mp4?v=54ae9f0dcd2e42d3",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "ciência",
+      "óptica",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "Canvas 2D"
+    ],
+    "colors": [
+      "#ffffff",
+      "#827e87",
+      "#eef8eb"
+    ],
+    "color_buckets": [
+      "light",
+      "green"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:41.000Z",
+    "updated_at": "2026-10-21T12:00:41.000Z"
+  },
+  {
+    "id": "f45e6f4f-9196-43ac-b907-94e2cab5a66e",
+    "slug": "sight-and-light",
+    "block_type": "3d",
+    "title": "Sight & Light",
+    "url": "https://ncase.me/sight-and-light/draft8.html",
+    "author": "Nicky Case",
+    "author_handle": null,
+    "summary": "Mova o cursor para revelar uma cena com fontes de luz e sombras calculadas a partir dos obstáculos 2D.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/sight-and-light/thumb.webp?v=6cd09736d69f5936",
+    "video_loop_url": "https://swipe.alanicolas.com/media/sight-and-light/loop.mp4?v=6cd09736d69f5936",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "motion para jogos",
+      "educacional",
+      "óptica",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "Canvas 2D"
+    ],
+    "colors": [
+      "#060606",
+      "#cad5d5",
+      "#828888"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:42.000Z",
+    "updated_at": "2026-10-21T12:00:42.000Z"
+  },
+  {
+    "id": "f60aace3-75ca-4abb-b022-7dd609104aab",
+    "slug": "fireflies",
+    "block_type": "3d",
+    "title": "Fireflies",
+    "url": "https://ncase.me/fireflies/",
+    "author": "Nicky Case",
+    "author_handle": null,
+    "summary": "Explicação interativa de sincronização: perturbe vaga-lumes virtuais e observe o comportamento coletivo reaparecer.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/fireflies/thumb.webp?v=250e3a1256e59fbf",
+    "video_loop_url": "https://swipe.alanicolas.com/media/fireflies/loop.mp4?v=250e3a1256e59fbf",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "partículas",
+      "natureza",
+      "ciência",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "PixiJS"
+    ],
+    "colors": [
+      "#000000",
+      "#020001",
+      "#201f1d"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:43.000Z",
+    "updated_at": "2026-10-21T12:00:43.000Z"
+  },
+  {
+    "id": "01429414-0974-438e-a847-7e947ee4670e",
+    "slug": "prism-room",
+    "block_type": "3d",
+    "title": "Prism Room",
+    "url": "https://sael.net/prism-room/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Bancada óptica 3D: ajustar prismas e luz para separar e recombinar as cores.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/prism-room/thumb.webp?v=812aa801a630525b",
+    "video_loop_url": "https://swipe.alanicolas.com/media/prism-room/loop.mp4?v=812aa801a630525b",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "ciência",
+      "física",
+      "óptica",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#36435e",
+      "#1d202a",
+      "#697483"
+    ],
+    "color_buckets": [
+      "blue",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:44.000Z",
+    "updated_at": "2026-10-21T12:00:44.000Z"
+  },
+  {
+    "id": "14fc0fd9-7984-4f3d-9f77-ece88eaddc69",
+    "slug": "siphon-lab",
+    "block_type": "3d",
+    "title": "Siphon Lab",
+    "url": "https://sael.net/siphon-lab/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Dois reservatórios ligados por um sifão: variar a altura da saída, reabastecer e abrir a entrada de ar.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/siphon-lab/thumb.webp?v=ef2fc865aede7679",
+    "video_loop_url": "https://swipe.alanicolas.com/media/siphon-lab/loop.mp4?v=ef2fc865aede7679",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "ciência",
+      "física",
+      "água e fluidos",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#2b282c",
+      "#57575c",
+      "#7c8fa1"
+    ],
+    "color_buckets": [
+      "dark",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:45.000Z",
+    "updated_at": "2026-10-21T12:00:45.000Z"
+  },
+  {
+    "id": "cf40bfc9-369a-4136-81e8-16943e9a3dcf",
+    "slug": "compass-field",
+    "block_type": "3d",
+    "title": "Compass Field Lab",
+    "url": "https://sael.net/compass-field/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Ímãs, bússola e limalha numa bancada 3D para explorar a forma do campo magnético.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/compass-field/thumb.webp?v=1771fa4e33761104",
+    "video_loop_url": "https://swipe.alanicolas.com/media/compass-field/loop.mp4?v=1771fa4e33761104",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "ciência",
+      "física",
+      "partículas",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#332c34",
+      "#5b5256",
+      "#908583"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:46.000Z",
+    "updated_at": "2026-10-21T12:00:46.000Z"
+  },
+  {
+    "id": "83e8a0f7-3271-49ac-bc81-c8ced9910323",
+    "slug": "heart-pump",
+    "block_type": "3d",
+    "title": "Heart Pump Lab",
+    "url": "https://sael.net/heart-pump/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Coração transparente com circulação pulmonar e sistêmica, velocidade ajustável e estados das válvulas.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/heart-pump/thumb.webp?v=c9cf60ad0826280b",
+    "video_loop_url": "https://swipe.alanicolas.com/media/heart-pump/loop.mp4?v=c9cf60ad0826280b",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "ciência",
+      "biologia",
+      "água e fluidos",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#392f32",
+      "#76585b",
+      "#a18986"
+    ],
+    "color_buckets": [
+      "dark",
+      "red",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:47.000Z",
+    "updated_at": "2026-10-21T12:00:47.000Z"
+  },
+  {
+    "id": "90e0154f-b676-455f-bb8b-0e734909ab64",
+    "slug": "maglev-track",
+    "block_type": "3d",
+    "title": "Maglev Track",
+    "url": "https://sael.net/maglev-track/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Trem em corte sobre um trilho magnético: comparar suspensão, realimentação e resposta a uma rajada lateral.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/maglev-track/thumb.webp?v=c2486f10adde4766",
+    "video_loop_url": "https://swipe.alanicolas.com/media/maglev-track/loop.mp4?v=c2486f10adde4766",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "ciência",
+      "física",
+      "tecnologia",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#636372",
+      "#31394f",
+      "#a3a2a6"
+    ],
+    "color_buckets": [
+      "dark",
+      "blue",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:48.000Z",
+    "updated_at": "2026-10-21T12:00:48.000Z"
+  },
+  {
+    "id": "b78f0ada-2437-4d3e-abf5-e8680fe09433",
+    "slug": "pendulum-rhythm",
+    "block_type": "3d",
+    "title": "Pendulum Rhythm Lab",
+    "url": "https://sael.net/pendulum-rhythm/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Comparar dois pêndulos ou uma onda de quinze, com controle de comprimento, tempo e velocidade.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/pendulum-rhythm/thumb.webp?v=ec0a6baa846482c6",
+    "video_loop_url": "https://swipe.alanicolas.com/media/pendulum-rhythm/loop.mp4?v=ec0a6baa846482c6",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "ciência",
+      "física",
+      "matemática",
+      "animação procedural",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#1e222e",
+      "#343843",
+      "#656360"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:49.000Z",
+    "updated_at": "2026-10-21T12:00:49.000Z"
+  },
+  {
+    "id": "d8342068-bf65-4314-a67c-a532f9334e2e",
+    "slug": "wind-tunnel",
+    "block_type": "3d",
+    "title": "Cheat the Wind",
+    "url": "https://sael.net/wind-tunnel/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Ciclista num túnel de vento: comparar postura, quadro e velocidade com linhas de escoamento e indicadores de arrasto.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/wind-tunnel/thumb.webp?v=b1182d103d633630",
+    "video_loop_url": "https://swipe.alanicolas.com/media/wind-tunnel/loop.mp4?v=b1182d103d633630",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "ciência",
+      "física",
+      "partículas",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#302e34",
+      "#706a6f",
+      "#97969c"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:50.000Z",
+    "updated_at": "2026-10-21T12:00:50.000Z"
+  },
+  {
+    "id": "dbe0fab5-8ab2-4b1c-9644-48e122abb167",
+    "slug": "rocket-nozzle",
+    "block_type": "3d",
+    "title": "Rocket Nozzle Lab",
+    "url": "https://sael.net/rocket-nozzle/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Motor de foguete em corte, com garganta ajustável, pressão da câmara e comparação entre atmosfera e vácuo.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/rocket-nozzle/thumb.webp?v=5132bfa6a272a162",
+    "video_loop_url": "https://swipe.alanicolas.com/media/rocket-nozzle/loop.mp4?v=5132bfa6a272a162",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "motion para jogos",
+      "simulação",
+      "ciência",
+      "física",
+      "espaço",
+      "partículas",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#252329",
+      "#4b494f",
+      "#928b87"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:51.000Z",
+    "updated_at": "2026-10-21T12:00:51.000Z"
+  },
+  {
+    "id": "f99c651d-cb7d-4297-98a2-255ebb94774d",
+    "slug": "hummingbird-wing",
+    "block_type": "3d",
+    "title": "Hummingbird Wing Lab",
+    "url": "https://sael.net/hummingbird-wing/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Asa robótica de beija-flor em câmera lenta, com frequência, torção e escoamento ajustáveis.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/hummingbird-wing/thumb.webp?v=92c949a1ed6b0542",
+    "video_loop_url": "https://swipe.alanicolas.com/media/hummingbird-wing/loop.mp4?v=92c949a1ed6b0542",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "motion para jogos",
+      "simulação",
+      "ciência",
+      "biologia",
+      "física",
+      "animação procedural",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#2a282e",
+      "#534e4d",
+      "#848382"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:52.000Z",
+    "updated_at": "2026-10-21T12:00:52.000Z"
+  },
+  {
+    "id": "d48bae82-7598-419e-a7b7-1170261a4f63",
+    "slug": "send-a-prompt",
+    "block_type": "3d",
+    "title": "What Happens When You Send a Prompt",
+    "url": "https://sael.net/prompt/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Viagem interativa por uma requisição de IA: mensagem, tokens, modelo, cache e geração, com linha do tempo.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/send-a-prompt/thumb.webp?v=144109be0425b038",
+    "video_loop_url": "https://swipe.alanicolas.com/media/send-a-prompt/loop.mp4?v=144109be0425b038",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "projetos",
+      "visualização de dados",
+      "tecnologia",
+      "cena 3d",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#17161c",
+      "#332c2f",
+      "#73635e"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:53.000Z",
+    "updated_at": "2026-10-21T12:00:53.000Z"
+  },
+  {
+    "id": "ac011fd9-138c-4734-a90b-f1efa2d2d47a",
+    "slug": "ai-data-center",
+    "block_type": "3d",
+    "title": "Inside an AI Data Center",
+    "url": "https://sael.net/data-center/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Maquete em corte de um data center: alternar carga, sobrecarregar um rack e observar energia, calor e refrigeração.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/ai-data-center/thumb.webp?v=d117784203ebf874",
+    "video_loop_url": "https://swipe.alanicolas.com/media/ai-data-center/loop.mp4?v=d117784203ebf874",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "projetos",
+      "simulação",
+      "visualização de dados",
+      "tecnologia",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#27262a",
+      "#6c696a",
+      "#a4a1a1"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:54.000Z",
+    "updated_at": "2026-10-21T12:00:54.000Z"
+  },
+  {
+    "id": "1620621a-55e0-4900-ad91-51475ce7a8cf",
+    "slug": "set-the-mood",
+    "block_type": "3d",
+    "title": "Set the Mood",
+    "url": "https://sael.net/interior/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Sala 3D editável com amostras de materiais, móveis e horário do dia para comparar atmosferas.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/set-the-mood/thumb.webp?v=c1f72c08ab0f359d",
+    "video_loop_url": "https://swipe.alanicolas.com/media/set-the-mood/loop.mp4?v=c1f72c08ab0f359d",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "ferramenta",
+      "cena 3d",
+      "arquitetura",
+      "design de interiores",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#101017",
+      "#2c2c33",
+      "#736864"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:55.000Z",
+    "updated_at": "2026-10-21T12:00:55.000Z"
+  },
+  {
+    "id": "1b6471c4-4721-4e03-a649-7e7bc47594a2",
+    "slug": "ice-cream-crystal",
+    "block_type": "3d",
+    "title": "Ice Cream Crystal Lab",
+    "url": "https://sael.net/ice-cream-crystal/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Laboratório de sorvete para comparar congelamento, agitação e armazenamento com cristais ampliados.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/ice-cream-crystal/thumb.webp?v=352b6374fd33f194",
+    "video_loop_url": "https://swipe.alanicolas.com/media/ice-cream-crystal/loop.mp4?v=352b6374fd33f194",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "ciência",
+      "química",
+      "física",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#2a2835",
+      "#c4c5c8",
+      "#685b56"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:56.000Z",
+    "updated_at": "2026-10-21T12:00:56.000Z"
+  },
+  {
+    "id": "444c566e-97fd-4b9c-a721-34f2f6520ead",
+    "slug": "root-finder",
+    "block_type": "3d",
+    "title": "Root Finder",
+    "url": "https://sael.net/root-finder/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Plântula numa câmara giratória: mudar gravidade e orientação para observar raízes e caule ao longo do tempo.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/root-finder/thumb.webp?v=3ca2be4afccce4c0",
+    "video_loop_url": "https://swipe.alanicolas.com/media/root-finder/loop.mp4?v=3ca2be4afccce4c0",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "ciência",
+      "biologia",
+      "natureza",
+      "animação procedural",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#2c2f3e",
+      "#57575d",
+      "#8b8b89"
+    ],
+    "color_buckets": [
+      "blue",
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:57.000Z",
+    "updated_at": "2026-10-21T12:00:57.000Z"
+  },
+  {
+    "id": "f8f5a0c0-8e39-42d2-bda4-77eaacfec934",
+    "slug": "cube-graph",
+    "block_type": "3d",
+    "title": "Cube Graph",
+    "url": "https://sael.net/cube-graph/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Cubo de Rubik ligado a um grafo: embaralhar e acompanhar as rotações e etapas da solução.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/cube-graph/thumb.webp?v=5c72b0d67bad9b52",
+    "video_loop_url": "https://swipe.alanicolas.com/media/cube-graph/loop.mp4?v=5c72b0d67bad9b52",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "visualização de dados",
+      "ciência",
+      "matemática",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#32333b",
+      "#514e52",
+      "#7c736d"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:58.000Z",
+    "updated_at": "2026-10-21T12:00:58.000Z"
+  },
+  {
+    "id": "59abd916-d173-415f-9b0f-2d75d20e5372",
+    "slug": "mechanical-watch",
+    "block_type": "3d",
+    "title": "Mechanical Watch",
+    "url": "https://visual-learning.app/mechanical-watch",
+    "author": "Visual Learning",
+    "author_handle": null,
+    "summary": "Relógio mecânico 3D interativo com engrenagens e mecanismo funcionando em tempo real.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/mechanical-watch/thumb.webp?v=33ac3e52216634fc",
+    "video_loop_url": "https://swipe.alanicolas.com/media/mechanical-watch/loop.mp4?v=33ac3e52216634fc",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#e7dfd0",
+      "#c3c3bd",
+      "#3c594a"
+    ],
+    "color_buckets": [
+      "orange",
+      "light",
+      "green"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-21T12:00:59.000Z",
+    "updated_at": "2026-10-21T12:00:59.000Z"
+  },
+  {
+    "id": "dce4398f-4922-4505-85a9-9d61d6178b6e",
+    "slug": "paperlab",
+    "block_type": "3d",
+    "title": "Paperlab · Papel físico",
+    "url": "https://paperlab.nawwara.studio/",
+    "author": "Noor Mtir",
+    "author_handle": null,
+    "summary": "Editor de papel em 3D com comportamentos de dobra e desenrolamento, presets e parâmetros para manipular a forma.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/paperlab/thumb.webp?v=62775b4b3a5ea487",
+    "video_loop_url": "https://swipe.alanicolas.com/media/paperlab/loop.mp4?v=62775b4b3a5ea487",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "ferramenta",
+      "projetos",
+      "simulação",
+      "física",
+      "cena 3d",
+      "3d"
+    ],
+    "stack": [
+      "React Three Fiber",
+      "Three.js"
+    ],
+    "colors": [
+      "#141516",
+      "#eae5db",
+      "#c7c4bc"
+    ],
+    "color_buckets": [
+      "dark",
+      "orange",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:00.000Z",
+    "updated_at": "2026-10-22T12:01:00.000Z"
+  },
+  {
+    "id": "f8dbe88a-832d-4795-8e2d-43b37d8ef622",
+    "slug": "loopy",
+    "block_type": "3d",
+    "title": "LOOPY · Sistemas em movimento",
+    "url": "https://ncase.me/loopy/v1.1/",
+    "author": "Nicky Case",
+    "author_handle": null,
+    "summary": "Ferramenta para desenhar relações de causa e efeito e experimentar como mudanças se propagam entre os elementos de um sistema.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/loopy/thumb.webp?v=ef748dcdb667c06d",
+    "video_loop_url": "https://swipe.alanicolas.com/media/loopy/loop.mp4?v=ef748dcdb667c06d",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "ferramenta",
+      "simulação",
+      "visualização de dados",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "Canvas 2D"
+    ],
+    "colors": [
+      "#ffffff",
+      "#262626",
+      "#b0b8cf"
+    ],
+    "color_buckets": [
+      "light",
+      "dark",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:01.000Z",
+    "updated_at": "2026-10-22T12:01:01.000Z"
+  },
+  {
+    "id": "01ee13c7-d63f-48a4-a012-480293918744",
+    "slug": "emoji-simulator",
+    "block_type": "3d",
+    "title": "Emoji Simulator",
+    "url": "https://ncase.me/sim/",
+    "author": "Nicky Case",
+    "author_handle": null,
+    "summary": "Editor de autômatos celulares com emojis, regras de vizinhança e exemplos de propagação, como fogo em uma floresta.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/emoji-simulator/thumb.webp?v=ef54e6be34e39f76",
+    "video_loop_url": "https://swipe.alanicolas.com/media/emoji-simulator/loop.mp4?v=ef54e6be34e39f76",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "ferramenta",
+      "simulação",
+      "procedural",
+      "natureza",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "Canvas 2D"
+    ],
+    "colors": [
+      "#fefefe",
+      "#e0e3e0",
+      "#c7c3b6"
+    ],
+    "color_buckets": [
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:02.000Z",
+    "updated_at": "2026-10-22T12:01:02.000Z"
+  },
+  {
+    "id": "61861d9a-c5e8-4f38-a372-a897fa2c52c7",
+    "slug": "nutshell",
+    "block_type": "3d",
+    "title": "Nutshell · Explicações expansíveis",
+    "url": "https://ncase.me/nutshell/",
+    "author": "Nicky Case",
+    "author_handle": null,
+    "summary": "Ferramenta de leitura que abre explicações dentro do próprio texto e permite aprofundar conceitos sem trocar de página.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/nutshell/thumb.webp?v=0d4646485fe8694d",
+    "video_loop_url": "https://swipe.alanicolas.com/media/nutshell/loop.mp4?v=0d4646485fe8694d",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "ferramenta",
+      "ui e produto",
+      "animação de interface",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "colors": [
+      "#fefefe",
+      "#f1f1f1",
+      "#e6e6e6"
+    ],
+    "color_buckets": [
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:03.000Z",
+    "updated_at": "2026-10-22T12:01:03.000Z"
+  },
+  {
+    "id": "7bc590a3-3887-48fa-adf6-6b9c288ed2fa",
+    "slug": "parable-of-the-polygons",
+    "block_type": "3d",
+    "title": "Parable of the Polygons",
+    "url": "https://ncase.me/polygons/",
+    "author": "Vi Hart · Nicky Case",
+    "author_handle": null,
+    "summary": "Ensaio interativo com polígonos que permite explorar como regras individuais podem alterar a distribuição de um grupo.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/parable-of-the-polygons/thumb.webp?v=e53d606295f14320",
+    "video_loop_url": "https://swipe.alanicolas.com/media/parable-of-the-polygons/loop.mp4?v=e53d606295f14320",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "matemática",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "Canvas 2D"
+    ],
+    "colors": [
+      "#1e1d1d",
+      "#3f56a5",
+      "#695d2e"
+    ],
+    "color_buckets": [
+      "dark",
+      "blue",
+      "yellow"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:04.000Z",
+    "updated_at": "2026-10-22T12:01:04.000Z"
+  },
+  {
+    "id": "8f0c0e28-e3db-44b4-85ca-51997e50027f",
+    "slug": "gears-explained",
+    "block_type": "3d",
+    "title": "Gears · Engrenagens",
+    "url": "https://ciechanow.ski/gears/",
+    "author": "Bartosz Ciechanowski",
+    "author_handle": null,
+    "summary": "Explicação interativa de engrenagens com diagramas animados e relações de movimento.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/gears-explained/thumb.webp?v=31752c8fa4c59b7a",
+    "video_loop_url": "https://swipe.alanicolas.com/media/gears-explained/loop.mp4?v=31752c8fa4c59b7a",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "física",
+      "ciência",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "WebGL"
+    ],
+    "colors": [
+      "#f0f1f0",
+      "#78ab6c",
+      "#080808"
+    ],
+    "color_buckets": [
+      "light",
+      "green",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:05.000Z",
+    "updated_at": "2026-10-22T12:01:05.000Z"
+  },
+  {
+    "id": "ad8614cf-4441-472b-af99-fd99da9d6da2",
+    "slug": "bicycle-explained",
+    "block_type": "3d",
+    "title": "Bicycle · Mecânica da bicicleta",
+    "url": "https://ciechanow.ski/bicycle/",
+    "author": "Bartosz Ciechanowski",
+    "author_handle": null,
+    "summary": "Ensaio interativo sobre bicicletas com modelos tridimensionais manipuláveis e animações de mecanismos.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/bicycle-explained/thumb.webp?v=65bf1be63533287b",
+    "video_loop_url": "https://swipe.alanicolas.com/media/bicycle-explained/loop.mp4?v=65bf1be63533287b",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "física",
+      "ciência",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "WebGL"
+    ],
+    "colors": [
+      "#ebeaed",
+      "#020202",
+      "#c0b9a7"
+    ],
+    "color_buckets": [
+      "light",
+      "dark",
+      "yellow"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:06.000Z",
+    "updated_at": "2026-10-22T12:01:06.000Z"
+  },
+  {
+    "id": "70171da9-f25d-4186-aa0b-11b679986133",
+    "slug": "cameras-and-lenses",
+    "block_type": "3d",
+    "title": "Cameras and Lenses · Óptica",
+    "url": "https://ciechanow.ski/cameras-and-lenses/",
+    "author": "Bartosz Ciechanowski",
+    "author_handle": null,
+    "summary": "Explicação interativa de câmeras e lentes com cenas e diagramas que relacionam espaço e imagem.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/cameras-and-lenses/thumb.webp?v=fd4679828afcc452",
+    "video_loop_url": "https://swipe.alanicolas.com/media/cameras-and-lenses/loop.mp4?v=fd4679828afcc452",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "óptica",
+      "ciência",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "WebGL"
+    ],
+    "colors": [
+      "#f2f2f2",
+      "#060606",
+      "#c1c2a9"
+    ],
+    "color_buckets": [
+      "light",
+      "dark",
+      "yellow"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:07.000Z",
+    "updated_at": "2026-10-22T12:01:07.000Z"
+  },
+  {
+    "id": "b6d593a2-eedb-46b3-b235-f3b640fd16ac",
+    "slug": "airfoil-explained",
+    "block_type": "3d",
+    "title": "Airfoil · Fluxo de ar",
+    "url": "https://ciechanow.ski/airfoil/",
+    "author": "Bartosz Ciechanowski",
+    "author_handle": null,
+    "summary": "Ensaio interativo sobre aerodinâmica com visualizações animadas do escoamento ao redor de formas.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/airfoil-explained/thumb.webp?v=9d6de57de4f37755",
+    "video_loop_url": "https://swipe.alanicolas.com/media/airfoil-explained/loop.mp4?v=9d6de57de4f37755",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "água e fluidos",
+      "ciência",
+      "3d"
+    ],
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "WebGL"
+    ],
+    "colors": [
+      "#edeeef",
+      "#070707",
+      "#babeb7"
+    ],
+    "color_buckets": [
+      "light",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:08.000Z",
+    "updated_at": "2026-10-22T12:01:08.000Z"
+  },
+  {
+    "id": "b1064b79-50bf-4b74-b414-9c95af318428",
+    "slug": "motion-js-card-stack",
+    "block_type": "3d",
+    "title": "Cards por swipe · Motion",
+    "url": "https://examples.motion.dev/js/card-stack",
+    "author": "Matt Perry · Motion",
+    "author_handle": null,
+    "summary": "Pilha de fotos que responde ao arraste e devolve a carta removida ao fim da sequência.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/motion-js-card-stack/thumb.webp?v=88bdf5aed270dcb4",
+    "video_loop_url": "https://swipe.alanicolas.com/media/motion-js-card-stack/loop.mp4?v=88bdf5aed270dcb4",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "ferramenta",
+      "ui e produto",
+      "animação de interface",
+      "3d"
+    ],
+    "stack": [
+      "Motion",
+      "JavaScript"
+    ],
+    "colors": [
+      "#f4f6f7",
+      "#9fb0b9",
+      "#0c0d0c"
+    ],
+    "color_buckets": [
+      "light",
+      "blue",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:09.000Z",
+    "updated_at": "2026-10-22T12:01:09.000Z"
+  },
+  {
+    "id": "d72cd88f-6d32-4483-8b40-94a81ec8a1b6",
+    "slug": "motion-react-radial-menu",
+    "block_type": "3d",
+    "title": "Menu radial · Motion",
+    "url": "https://examples.motion.dev/react/radial-menu",
+    "author": "Matt Perry · Motion",
+    "author_handle": null,
+    "summary": "Menu circular cujas opções se abrem ao redor de um botão central e recolhem na ordem da interação.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/motion-react-radial-menu/thumb.webp?v=d6e8260da52421dd",
+    "video_loop_url": "https://swipe.alanicolas.com/media/motion-react-radial-menu/loop.mp4?v=d6e8260da52421dd",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "ferramenta",
+      "ui e produto",
+      "animação de interface",
+      "3d"
+    ],
+    "stack": [
+      "Motion",
+      "React"
+    ],
+    "colors": [
+      "#0e1714",
+      "#0e1614",
+      "#38394b"
+    ],
+    "color_buckets": [
+      "dark",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:10.000Z",
+    "updated_at": "2026-10-22T12:01:10.000Z"
+  },
+  {
+    "id": "3bc82792-9f32-44c5-9916-c6ad934a308b",
+    "slug": "motion-react-command-palette",
+    "block_type": "3d",
+    "title": "Paleta de comandos · Motion",
+    "url": "https://examples.motion.dev/react/command-palette",
+    "author": "Matt Perry · Motion",
+    "author_handle": null,
+    "summary": "Busca de comandos em um painel com entrada animada e navegação por teclado.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/motion-react-command-palette/thumb.webp?v=fd43758c62d89474",
+    "video_loop_url": "https://swipe.alanicolas.com/media/motion-react-command-palette/loop.mp4?v=fd43758c62d89474",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "ferramenta",
+      "ui e produto",
+      "animação de interface",
+      "3d"
+    ],
+    "stack": [
+      "Motion",
+      "React"
+    ],
+    "colors": [
+      "#040606",
+      "#090c0f",
+      "#43464c"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:11.000Z",
+    "updated_at": "2026-10-22T12:01:11.000Z"
+  },
+  {
+    "id": "86ded63d-8463-400d-9cb0-405763d12445",
+    "slug": "motion-react-reorder-grid",
+    "block_type": "3d",
+    "title": "Grade reordenável · Motion",
+    "url": "https://examples.motion.dev/react/reorder-grid",
+    "author": "Matt Perry · Motion",
+    "author_handle": null,
+    "summary": "Grade de peças numeradas que podem ser arrastadas para mudar sua posição.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/motion-react-reorder-grid/thumb.webp?v=fa628e995dd6d951",
+    "video_loop_url": "https://swipe.alanicolas.com/media/motion-react-reorder-grid/loop.mp4?v=fa628e995dd6d951",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "ferramenta",
+      "ui e produto",
+      "animação de interface",
+      "3d"
+    ],
+    "stack": [
+      "Motion",
+      "React"
+    ],
+    "colors": [
+      "#0a1013",
+      "#c707da",
+      "#3052c8"
+    ],
+    "color_buckets": [
+      "dark",
+      "purple",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:12.000Z",
+    "updated_at": "2026-10-22T12:01:12.000Z"
+  },
+  {
+    "id": "91d32d8b-5334-4b5f-8eee-a26f52d6f770",
+    "slug": "motion-react-scroll-zoom-hero",
+    "block_type": "3d",
+    "title": "Hero com zoom por scroll · Motion",
+    "url": "https://examples.motion.dev/react/scroll-zoom-hero",
+    "author": "Matt Perry · Motion",
+    "author_handle": null,
+    "summary": "Cena de abertura cuja imagem e tipografia mudam de escala e visibilidade conforme a rolagem.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/motion-react-scroll-zoom-hero/thumb.webp?v=92e94e147829b7db",
+    "video_loop_url": "https://swipe.alanicolas.com/media/motion-react-scroll-zoom-hero/loop.mp4?v=92e94e147829b7db",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "ferramenta",
+      "ui e produto",
+      "animação de interface",
+      "3d"
+    ],
+    "stack": [
+      "Motion",
+      "React"
+    ],
+    "colors": [
+      "#0b0907",
+      "#534945",
+      "#a8a5a3"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:13.000Z",
+    "updated_at": "2026-10-22T12:01:13.000Z"
+  },
+  {
+    "id": "28f9e932-9ef8-45ad-a491-eb97099268a8",
+    "slug": "motion-react-app-store",
+    "block_type": "3d",
+    "title": "Card que vira artigo · Motion",
+    "url": "https://examples.motion.dev/react/app-store",
+    "author": "Matt Perry · Motion",
+    "author_handle": null,
+    "summary": "Galeria em que um card se expande em um painel de leitura preservando imagem, título e continuidade visual.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/motion-react-app-store/thumb.webp?v=1b56b628328ec97b",
+    "video_loop_url": "https://swipe.alanicolas.com/media/motion-react-app-store/loop.mp4?v=1b56b628328ec97b",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "ferramenta",
+      "ui e produto",
+      "animação de interface",
+      "3d"
+    ],
+    "stack": [
+      "Motion",
+      "React"
+    ],
+    "colors": [
+      "#2a2b2b",
+      "#9aa7ab",
+      "#f1f1f1"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:14.000Z",
+    "updated_at": "2026-10-22T12:01:14.000Z"
+  },
+  {
+    "id": "a1379caf-77ef-4998-abb8-d7105a3e3f83",
+    "slug": "motion-js-shared-layout-animation",
+    "block_type": "3d",
+    "title": "Abas com layout compartilhado · Motion",
+    "url": "https://examples.motion.dev/js/shared-layout-animation",
+    "author": "Matt Perry · Motion",
+    "author_handle": null,
+    "summary": "Abas com indicador animado que muda de posição e conteúdo visual correspondente à seleção.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/motion-js-shared-layout-animation/thumb.webp?v=c5c1a396614d3661",
+    "video_loop_url": "https://swipe.alanicolas.com/media/motion-js-shared-layout-animation/loop.mp4?v=c5c1a396614d3661",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "ferramenta",
+      "ui e produto",
+      "animação de interface",
+      "3d"
+    ],
+    "stack": [
+      "Motion",
+      "JavaScript"
+    ],
+    "colors": [
+      "#090f10",
+      "#fcfcfc",
+      "#565a5b"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:15.000Z",
+    "updated_at": "2026-10-22T12:01:15.000Z"
+  },
+  {
+    "id": "bae29012-3c98-4bb7-a7a8-2f014c55b2c5",
+    "slug": "motion-react-toast-stack",
+    "block_type": "3d",
+    "title": "Notificações em pilha · Motion",
+    "url": "https://examples.motion.dev/react/toast-stack",
+    "author": "Matt Perry · Motion",
+    "author_handle": null,
+    "summary": "Notificações que surgem em uma pilha visual com profundidade e podem ser dispensadas.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/motion-react-toast-stack/thumb.webp?v=5397ce5a3108a39f",
+    "video_loop_url": "https://swipe.alanicolas.com/media/motion-react-toast-stack/loop.mp4?v=5397ce5a3108a39f",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "projetos",
+      "ferramenta",
+      "ui e produto",
+      "animação de interface",
+      "3d"
+    ],
+    "stack": [
+      "Motion",
+      "React"
+    ],
+    "colors": [
+      "#0a1310",
+      "#212b28",
+      "#475051"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-22T12:01:16.000Z",
+    "updated_at": "2026-10-22T12:01:16.000Z"
+  },
+  {
+    "id": "af905996-440f-454f-893c-7b45108f0c3d",
+    "slug": "learn-to-park",
+    "block_type": "3d",
+    "title": "Learn to Park",
+    "url": "https://sael.net/parking",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Aula interativa de baliza em 3D: cada etapa posiciona carro, câmera e legenda, alternando vista aérea e visão de dentro do carro.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/learn-to-park/thumb.webp?v=9df9694ab86c4627",
+    "video_loop_url": "https://swipe.alanicolas.com/media/learn-to-park/loop.mp4?v=9df9694ab86c4627",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "cena 3d",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#44352a",
+      "#2c292b",
+      "#1a1f2c"
+    ],
+    "color_buckets": [
+      "orange",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-24T12:01:17.000Z",
+    "updated_at": "2026-10-24T12:01:17.000Z"
+  },
+  {
+    "id": "2d1e64dd-42e6-45d0-9f28-015cedb9b673",
+    "slug": "livro-vivo",
+    "block_type": "3d",
+    "title": "Livro Vivo · Rabisco",
+    "url": "https://livro.rabisco.net/",
+    "author": "Rabisco",
+    "author_handle": null,
+    "summary": "Livro interativo em português com 16 lições de energia: páginas 3D, experimentos, previsões e demonstrações guiadas, com traço de caneta e aparência de caderno.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/livro-vivo/thumb.webp?v=834ca9ec09f8e37d",
+    "video_loop_url": "https://swipe.alanicolas.com/media/livro-vivo/loop.mp4?v=834ca9ec09f8e37d",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "ciência",
+      "cena 3d",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#c2bfbf",
+      "#dccabd",
+      "#f4f3ee"
+    ],
+    "color_buckets": [
+      "light",
+      "orange"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-26T12:01:18.000Z",
+    "updated_at": "2026-10-26T12:01:18.000Z"
+  },
+  {
+    "id": "a6ab4091-4d7d-4c1a-b60d-8b922222e400",
+    "slug": "two-wheels-one-engine",
+    "block_type": "3d",
+    "title": "Two Wheels, One Engine",
+    "url": "https://sael.net/diff/",
+    "author": "Ryan Sael",
+    "author_handle": null,
+    "summary": "Diferencial de carro em corte 3D: modos reta, curva e roda no gelo, diferencial aberto ou travado, com sliders e números ao vivo de rpm e torque.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/two-wheels-one-engine/thumb.webp?v=b99f136c01227f88",
+    "video_loop_url": "https://swipe.alanicolas.com/media/two-wheels-one-engine/loop.mp4?v=b99f136c01227f88",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "física",
+      "tecnologia",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#484747",
+      "#adaaa7",
+      "#907d63"
+    ],
+    "color_buckets": [
+      "dark",
+      "light",
+      "orange"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-24T12:01:19.000Z",
+    "updated_at": "2026-10-24T12:01:19.000Z"
+  },
+  {
+    "id": "da48aaec-90be-409e-b219-46ad4434faae",
+    "slug": "starship-flight-lab",
+    "block_type": "3d",
+    "title": "Starship Flight Lab",
+    "url": "https://starship-flight-lab.vercel.app/",
+    "author": "E. Kelvin Odi",
+    "author_handle": null,
+    "summary": "Simulador 3D do voo da Starship: lançamento, hot staging, captura do booster, reentrada e flip de pouso, com vetores de força, raio-X dos tanques e câmera de perseguição.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/starship-flight-lab/thumb.webp?v=e1917c30cafe2071",
+    "video_loop_url": "https://swipe.alanicolas.com/media/starship-flight-lab/loop.mp4?v=e1917c30cafe2071",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "educacional",
+      "simulação",
+      "física",
+      "espaço",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#0a0c11",
+      "#121922"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-24T12:01:20.000Z",
+    "updated_at": "2026-10-24T12:01:20.000Z"
+  },
+  {
+    "id": "c2428189-001d-4fd7-85f4-7dcc986a04c7",
+    "slug": "slop-new-york",
+    "block_type": "3d",
+    "title": "Slop New York",
+    "url": "https://mrdoob.github.io/slop-newyork/",
+    "author": "@mrdoob",
+    "author_handle": "@mrdoob",
+    "summary": "Manhattan procedural em three.js WebGPU+TSL com só 784KB gzip e código aberto; modos andar, dirigir, pedalar e voar, trânsito, minimapa e ciclo dia/noite.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/slop-new-york/thumb.webp?v=eed826a05f843302",
+    "video_loop_url": "https://swipe.alanicolas.com/media/slop-new-york/loop.mp4?v=eed826a05f843302",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "procedural",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "WebGPU",
+      "TSL"
+    ],
+    "colors": [
+      "#1f2123",
+      "#1a252f",
+      "#5b482f"
+    ],
+    "color_buckets": [
+      "dark",
+      "orange"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-26T12:01:21.000Z",
+    "updated_at": "2026-10-26T12:01:21.000Z"
+  },
+  {
+    "id": "15218b04-4bcc-4cf9-88df-c14e1418f31c",
+    "slug": "baked-voxel-lighting",
+    "block_type": "3d",
+    "title": "Baked Voxel Lighting",
+    "url": "https://samg-coder.github.io/BakedVoxelLighting/",
+    "author": "@SamGCoder",
+    "author_handle": "@SamGCoder",
+    "summary": "Floresta de 16km² com cerca de 56 mil árvores e tochas, luz assada em voxels, HLOD e streaming, e painel de sol e hora do dia.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/baked-voxel-lighting/thumb.webp?v=55bb2fba9f93d049",
+    "video_loop_url": "https://swipe.alanicolas.com/media/baked-voxel-lighting/loop.mp4?v=55bb2fba9f93d049",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "natureza",
+      "shader",
+      "3d"
+    ],
+    "stack": [
+      "Three.js",
+      "WebGPU"
+    ],
+    "colors": [
+      "#1a281f",
+      "#424f43"
+    ],
+    "color_buckets": [
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-26T12:01:22.000Z",
+    "updated_at": "2026-10-26T12:01:22.000Z"
+  },
+  {
+    "id": "79babf73-c1bc-4806-ba76-ba4fd86198ff",
+    "slug": "infinite-library",
+    "block_type": "3d",
+    "title": "Infinite Library",
+    "url": "https://infinitelibrary.jp/",
+    "author": "@Riku_Tono1",
+    "author_handle": "@Riku_Tono1",
+    "summary": "Biblioteca 3D multiplayer em primeira pessoa com escada espiral, milhares de livros, avatar controlado por WASD e prompts de interação.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/infinite-library/thumb.webp?v=75335fb72fc6af6f",
+    "video_loop_url": "https://swipe.alanicolas.com/media/infinite-library/loop.mp4?v=75335fb72fc6af6f",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#6c4b2b",
+      "#4f150a"
+    ],
+    "color_buckets": [
+      "orange",
+      "red"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-26T12:01:23.000Z",
+    "updated_at": "2026-10-26T12:01:23.000Z"
+  },
+  {
+    "id": "c9f85d3b-2a07-44e1-a0ba-7bb36f1b0318",
+    "slug": "infia-city",
+    "block_type": "3d",
+    "title": "Infia City",
+    "url": "https://infiastudios.com/",
+    "author": "Jackson Ritchey",
+    "author_handle": null,
+    "summary": "Ilha-cidade low-poly isométrica dentro de uma UI de engine de jogo (Hierarchy, Inspector, Scene), onde prédios são seções, com hora do dia e clima; CSSDA WOTD 25/10.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/infia-city/thumb.webp?v=fc715cef0ea233e5",
+    "video_loop_url": "https://swipe.alanicolas.com/media/infia-city/loop.mp4?v=fc715cef0ea233e5",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "ui e produto",
+      "arquitetura",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#5a5b5a",
+      "#eeeeee"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-26T12:01:24.000Z",
+    "updated_at": "2026-10-26T12:01:24.000Z"
+  },
+  {
+    "id": "bb17cb69-7beb-41dc-89dd-2dd724af8dbf",
+    "slug": "jordan-breton",
+    "block_type": "3d",
+    "title": "Jordan Breton Contemplative Portfolio",
+    "url": "https://jordan-breton.com",
+    "author": "Jordan Breton",
+    "author_handle": null,
+    "summary": "Portfólio contemplativo com ilhas flutuantes de grama, árvores e borboletas para explorar.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/jordan-breton/thumb.webp?v=0a39e9b0c17dd032",
+    "video_loop_url": "https://swipe.alanicolas.com/media/jordan-breton/loop.mp4?v=0a39e9b0c17dd032",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "natureza",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#447028",
+      "#4a4447",
+      "#4493af"
+    ],
+    "color_buckets": [
+      "green",
+      "dark",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-26T12:01:25.000Z",
+    "updated_at": "2026-10-26T12:01:25.000Z"
+  },
+  {
+    "id": "5fb251e7-6fc3-4ea3-8028-df49cf82cec7",
+    "slug": "ohziverse",
+    "block_type": "3d",
+    "title": "OHZIVERSE",
+    "url": "https://ohziverse.com",
+    "author": "OHZI Interactive Studio",
+    "author_handle": null,
+    "summary": "Planeta de fantasia explorável com personagens para conversar.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/ohziverse/thumb.webp?v=8f75db8fe0916583",
+    "video_loop_url": "https://swipe.alanicolas.com/media/ohziverse/loop.mp4?v=8f75db8fe0916583",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "projetos",
+      "3d"
+    ],
+    "stack": [
+      "Three.js"
+    ],
+    "colors": [
+      "#1f1b19",
+      "#361d31",
+      "#2f4c23"
+    ],
+    "color_buckets": [
+      "dark",
+      "pink",
+      "green"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-26T12:01:26.000Z",
+    "updated_at": "2026-10-26T12:01:26.000Z"
+  },
+  {
+    "id": "80658077-b754-45ed-906b-271569aeb3d0",
+    "slug": "icare",
+    "block_type": "3d",
+    "title": "Icare",
+    "url": "https://www.icare-game.world",
+    "author": "WithLore",
+    "author_handle": null,
+    "summary": "Mundo em Gaussian splat (World Labs) sobre grandes inventores.",
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "https://swipe.alanicolas.com/media/icare/thumb.webp?v=e7c996ec0f337de7",
+    "video_loop_url": "https://swipe.alanicolas.com/media/icare/loop.mp4?v=e7c996ec0f337de7",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "cena 3d",
+      "educacional",
+      "3d"
+    ],
+    "stack": [
+      "Gaussian Splatting",
+      "Three.js"
+    ],
+    "colors": [
+      "#070608",
+      "#1f243b"
+    ],
+    "color_buckets": [
+      "dark",
+      "blue"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-10-26T12:01:27.000Z",
+    "updated_at": "2026-10-26T12:01:27.000Z"
+  },
+  {
     "id": "13376c1a-60e7-4ceb-a58e-0f0df24ad3de",
     "slug": "mymind-is-the-extension-for-your-mind",
     "block_type": "link",
@@ -34,45 +3589,6 @@
     "preview_status": "ready",
     "created_at": "2026-11-26T19:37:40.204Z",
     "updated_at": "2026-11-26T19:38:11.798Z"
-  },
-  {
-    "id": "215d0893-0ea7-4555-86c0-ee294f2367bb",
-    "slug": "bakedvoxellighting",
-    "block_type": "3d",
-    "title": "BakedVoxelLighting",
-    "url": "https://samg-coder.github.io/BakedVoxelLighting/",
-    "author": "samg-coder.github.io",
-    "author_handle": null,
-    "summary": null,
-    "content": null,
-    "platform": "webgl",
-    "embed_url": null,
-    "thumb_url": "/media/bakedvoxellighting/thumb.webp",
-    "video_loop_url": "/media/bakedvoxellighting/loop.mp4",
-    "aspect_ratio": 1.6,
-    "tags": [
-      "voxel",
-      "iluminacao",
-      "webgl",
-      "3d"
-    ],
-    "stack": [
-      "WebGL"
-    ],
-    "colors": [
-      "#17251d",
-      "#3a473b",
-      "#27362b"
-    ],
-    "color_buckets": [
-      "dark",
-      "green"
-    ],
-    "is_favorite": false,
-    "is_private": false,
-    "preview_status": "ready",
-    "created_at": "2026-11-26T19:37:38.510Z",
-    "updated_at": "2026-11-26T19:38:10.371Z"
   },
   {
     "id": "37c7e169-c847-4146-a147-ecbae5f2ee2f",
