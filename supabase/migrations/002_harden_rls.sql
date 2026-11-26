@@ -14,10 +14,10 @@ immutable
 set search_path = ''
 as $$
   select
-    pg_catalog.setweight(pg_catalog.to_tsvector('pg_catalog.portuguese', pg_catalog.coalesce(p_title, '')), 'A') ||
-    pg_catalog.setweight(pg_catalog.to_tsvector('pg_catalog.portuguese', pg_catalog.coalesce(p_author, '') || ' ' || pg_catalog.coalesce(p_author_handle, '')), 'B') ||
-    pg_catalog.setweight(pg_catalog.to_tsvector('pg_catalog.portuguese', pg_catalog.coalesce(pg_catalog.array_to_string(p_tags, ' '), '') || ' ' || pg_catalog.coalesce(pg_catalog.array_to_string(p_stack, ' '), '')), 'B') ||
-    pg_catalog.setweight(pg_catalog.to_tsvector('pg_catalog.portuguese', pg_catalog.coalesce(p_summary, '') || ' ' || pg_catalog.coalesce(p_content, '')), 'C');
+    pg_catalog.setweight(pg_catalog.to_tsvector('pg_catalog.portuguese'::regconfig, coalesce(p_title, '')), 'A') ||
+    pg_catalog.setweight(pg_catalog.to_tsvector('pg_catalog.portuguese'::regconfig, coalesce(p_author, '') || ' ' || coalesce(p_author_handle, '')), 'B') ||
+    pg_catalog.setweight(pg_catalog.to_tsvector('pg_catalog.portuguese'::regconfig, coalesce(pg_catalog.array_to_string(p_tags, ' '), '') || ' ' || coalesce(pg_catalog.array_to_string(p_stack, ' '), '')), 'B') ||
+    pg_catalog.setweight(pg_catalog.to_tsvector('pg_catalog.portuguese'::regconfig, coalesce(p_summary, '') || ' ' || coalesce(p_content, '')), 'C');
 $$;
 
 create or replace function public.set_updated_at()
