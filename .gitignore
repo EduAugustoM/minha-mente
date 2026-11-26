@@ -1,0 +1,25 @@
+# dependências
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# build
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# ambiente e temporários
+.env
+.env*.local
+.tmp-ingest/
+*.tsbuildinfo
+
+# sistema
+.DS_Store
+Thumbs.db

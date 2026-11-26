@@ -1,0 +1,301 @@
+[
+  {
+    "id": "13376c1a-60e7-4ceb-a58e-0f0df24ad3de",
+    "slug": "mymind-is-the-extension-for-your-mind",
+    "block_type": "link",
+    "title": "mymind is the extension for your mind.",
+    "url": "https://mymind.com/",
+    "author": "mymind.com",
+    "author_handle": null,
+    "summary": "A private place to save your most precious notes, images, quotes and highlights. Enhanced with AI to help you remember without wasting time on categorizing & organizing.",
+    "content": null,
+    "platform": "web",
+    "embed_url": null,
+    "thumb_url": "/media/mymind-is-the-extension-for-your-mind/thumb.webp",
+    "video_loop_url": null,
+    "aspect_ratio": 1.5,
+    "tags": [
+      "referencia",
+      "design",
+      "link"
+    ],
+    "stack": [],
+    "colors": [
+      "#fefefe",
+      "#bfbfbf",
+      "#e0e0e0"
+    ],
+    "color_buckets": [
+      "light",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-11-26T19:37:40.204Z",
+    "updated_at": "2026-11-26T19:38:11.798Z"
+  },
+  {
+    "id": "215d0893-0ea7-4555-86c0-ee294f2367bb",
+    "slug": "bakedvoxellighting",
+    "block_type": "3d",
+    "title": "BakedVoxelLighting",
+    "url": "https://samg-coder.github.io/BakedVoxelLighting/",
+    "author": "samg-coder.github.io",
+    "author_handle": null,
+    "summary": null,
+    "content": null,
+    "platform": "webgl",
+    "embed_url": null,
+    "thumb_url": "/media/bakedvoxellighting/thumb.webp",
+    "video_loop_url": "/media/bakedvoxellighting/loop.mp4",
+    "aspect_ratio": 1.6,
+    "tags": [
+      "voxel",
+      "iluminacao",
+      "webgl",
+      "3d"
+    ],
+    "stack": [
+      "WebGL"
+    ],
+    "colors": [
+      "#17251d",
+      "#3a473b",
+      "#27362b"
+    ],
+    "color_buckets": [
+      "dark",
+      "green"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-11-26T19:37:38.510Z",
+    "updated_at": "2026-11-26T19:38:10.371Z"
+  },
+  {
+    "id": "37c7e169-c847-4146-a147-ecbae5f2ee2f",
+    "slug": "costa-rica-in-4k-60fps-hdr-ultra-hd",
+    "block_type": "video",
+    "title": "COSTA RICA IN 4K 60fps HDR (ULTRA HD)",
+    "url": "https://www.youtube.com/watch?v=LXb3EKWsInQ",
+    "author": "Jacob + Katie Schwarz",
+    "author_handle": null,
+    "summary": null,
+    "content": null,
+    "platform": "youtube",
+    "embed_url": "https://www.youtube-nocookie.com/embed/LXb3EKWsInQ",
+    "thumb_url": "/media/costa-rica-in-4k-60fps-hdr-ultra-hd/thumb.webp",
+    "video_loop_url": null,
+    "aspect_ratio": 1.778,
+    "tags": [
+      "youtube",
+      "video"
+    ],
+    "stack": [
+      "YouTube"
+    ],
+    "colors": [
+      "#022101",
+      "#053a01",
+      "#64843b"
+    ],
+    "color_buckets": [
+      "dark",
+      "green"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-11-26T19:37:41.822Z",
+    "updated_at": "2026-11-26T19:37:41.822Z"
+  },
+  {
+    "id": "card-prompt-x-ui-glass",
+    "slug": "prompt-interface-editorial-dark",
+    "block_type": "prompt_x",
+    "title": "Prompt: Sistema de Design Editorial Dark Mode",
+    "url": "https://x.com/example/status/1890001001",
+    "author": "Design Prompts",
+    "author_handle": "@designprompts",
+    "summary": "Prompt estruturado para gerar interfaces minimalistas inspiradas no MyMind com hierarquia tipográfica serif + mono.",
+    "content": "Crie uma interface web minimalista dark mode (#131419) com foco total no conteúdo salvo:\n- Tipografia serifada em itálico para busca principal\n- Cards sem bordas pesadas (#1b1d24), espaçamento respirado e sombras sutis\n- Grade masonry orgânica com carregamento progressivo\n- Zero distrações de chrome ou barras de ferramentas ruidosas.",
+    "platform": "x",
+    "embed_url": null,
+    "thumb_url": null,
+    "video_loop_url": null,
+    "aspect_ratio": 1.15,
+    "tags": [
+      "prompt",
+      "design-system",
+      "ui"
+    ],
+    "stack": [
+      "Prompt"
+    ],
+    "colors": [
+      "#1b1d24",
+      "#ff6b4a"
+    ],
+    "color_buckets": [
+      "dark",
+      "orange"
+    ],
+    "is_favorite": true,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-11-26T14:30:00.000Z",
+    "updated_at": "2026-11-26T14:30:00.000Z"
+  },
+  {
+    "id": "card-note-workflow",
+    "slug": "principios-organizacao-minha-mente",
+    "block_type": "note",
+    "title": "Princípios do Minha Mente",
+    "url": null,
+    "author": "Eduardo",
+    "author_handle": null,
+    "summary": "Regras pessoais para manter o acervo útil e sem atrito.",
+    "content": "1. Salvar sem precisar criar pastas complexas.\n2. Separar por blocos naturais: 3D, Links, Prompts X, Vídeos, Imagens e Notas.\n3. Cenas 3D sempre com loop leve em MP4 — nunca pesar a página com 20 WebGL ao mesmo tempo.\n4. Buscar primeiro pela memória visual (cores e prévias em movimento) ou palavra-chave.",
+    "platform": null,
+    "embed_url": null,
+    "thumb_url": null,
+    "video_loop_url": null,
+    "aspect_ratio": 1.1,
+    "tags": [
+      "pkm",
+      "workflow",
+      "arquitetura"
+    ],
+    "stack": [],
+    "colors": [
+      "#1b1d24",
+      "#f2f3f7"
+    ],
+    "color_buckets": [
+      "dark",
+      "light"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-11-26T14:00:00.000Z",
+    "updated_at": "2026-11-26T14:00:00.000Z"
+  },
+  {
+    "id": "card-prompt-x-3d-shader",
+    "slug": "prompt-x-shader-glsl-liquido",
+    "block_type": "prompt_x",
+    "title": "Prompt: Shader GLSL de vidro líquido orgânico",
+    "url": "https://x.com/example/status/1890002002",
+    "author": "Shader Craft",
+    "author_handle": "@shadercraft",
+    "summary": "Prompt para gerar fragment shader com refração cromática sutil e ruído simplex suave.",
+    "content": "Escreva um Fragment Shader GLSL compatível com Three.js ShaderMaterial simulando vidro orgânico iridescente:\n- Uniforms: uTime, uResolution, uMouse\n- Use Simplex Noise 3D para deslocar normais suavemente\n- Aplique dispersão cromática leve nos canais RGB (0.012 offset)\n- Paleta em tons ciano e roxo profundo sobre fundo #0b0b0c.",
+    "platform": "x",
+    "embed_url": null,
+    "thumb_url": null,
+    "video_loop_url": null,
+    "aspect_ratio": 1.05,
+    "tags": [
+      "prompt",
+      "glsl",
+      "shader",
+      "3d"
+    ],
+    "stack": [
+      "GLSL",
+      "Three.js"
+    ],
+    "colors": [
+      "#00d4ff",
+      "#5e6ad2",
+      "#0b0b0c"
+    ],
+    "color_buckets": [
+      "cyan",
+      "purple",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-11-26T12:15:00.000Z",
+    "updated_at": "2026-11-26T12:15:00.000Z"
+  },
+  {
+    "id": "card-image-gradient-study",
+    "slug": "estudo-paleta-editorial-botanica",
+    "block_type": "image",
+    "title": "Estudo de Composição Orgânica & Luz Suave",
+    "url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80",
+    "author": "Referência Visual",
+    "author_handle": null,
+    "summary": "Textura abstrata fluida para fundos e capas editoriais.",
+    "content": null,
+    "platform": "web",
+    "embed_url": null,
+    "thumb_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80",
+    "video_loop_url": null,
+    "aspect_ratio": 0.78,
+    "tags": [
+      "abstrato",
+      "cores",
+      "textura"
+    ],
+    "stack": [],
+    "colors": [
+      "#5e6ad2",
+      "#ff385c",
+      "#14151a"
+    ],
+    "color_buckets": [
+      "purple",
+      "pink",
+      "dark"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-11-26T11:45:00.000Z",
+    "updated_at": "2026-11-26T11:45:00.000Z"
+  },
+  {
+    "id": "card-video-instagram-motion",
+    "slug": "reel-microinteracoes-motion-ui",
+    "block_type": "video",
+    "title": "Microinterações e Física de Interface no Instagram",
+    "url": "https://www.instagram.com/reel/C8xYzExample/",
+    "author": "Motion UI Study",
+    "author_handle": "@motionuistudy",
+    "summary": "Estudo curto de molas, inércia e feedback tátil em transições de cards.",
+    "content": null,
+    "platform": "instagram",
+    "embed_url": "https://www.instagram.com/p/C8xYzExample/embed/captioned/",
+    "thumb_url": null,
+    "video_loop_url": null,
+    "aspect_ratio": 0.8,
+    "tags": [
+      "instagram",
+      "motion",
+      "ui"
+    ],
+    "stack": [
+      "Instagram"
+    ],
+    "colors": [
+      "#ff385c",
+      "#5e6ad2"
+    ],
+    "color_buckets": [
+      "pink",
+      "purple"
+    ],
+    "is_favorite": false,
+    "is_private": false,
+    "preview_status": "ready",
+    "created_at": "2026-11-26T11:00:00.000Z",
+    "updated_at": "2026-11-26T11:00:00.000Z"
+  }
+]

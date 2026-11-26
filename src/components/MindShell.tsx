@@ -1,0 +1,345 @@
+"use client";
+
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import type {
+  BlockType,
+  Card,
+  ColorBucket,
+  SortOption,
+  UpdateCardInput,
+} from "@/types/card";
+import { MotionProvider } from "@/components/MotionContext";
+import { LeftRail } from "@/components/LeftRail";
+import { EditorialHeader } from "@/components/EditorialHeader";
+import { FilterStrip } from "@/components/FilterStrip";
+import { MasonryGrid } from "@/components/MasonryGrid";
+import { CardDetailModal } from "@/components/CardDetailModal";
+import { AdminLoginModal } from "@/components/AdminLoginModal";
+
+interface MindShellProps {
+  initialCards: Card[];
+  initialMode: "supabase" | "local";
+  initialIsAdmin: boolean;
+}
+
+export function MindShell({
+  initialCards,
+  initialMode,
+  initialIsAdmin,
+}: MindShellProps) {
+  const [cards, setCards] = useState<Card[]>(initialCards);
+  const [mode] = useState<"supabase" | "local">(initialMode);
+  const [isAdmin, setIsAdmin] = useState(initialIsAdmin);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
+  const [query, setQuery] = useState("");
+  const [activeBlock, setActiveBlock] = useState<BlockType | "all">("all");
+  const [selectedTag, setSelectedTag] = useState("");
+  const [selectedColor, setSelectedColor] = useState<ColorBucket | "">("");
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [sort, setSort] = useState<SortOption>("recent");
+  const [shuffleSeed, setShuffleSeed] = useState(0);
+
+  const [selectedCard, setSelectedCard] = useState<Card | null>(null);
+  const [adminModalOpen, setAdminModalOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      const savedTheme = localStorage.getItem("minha-mente:theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        setTheme(savedTheme);
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {
+      // ignora
+    }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("minha-mente:theme", next);
+      } catch {
+        // ignora
+      }
+      return next;
+    });
+  }, []);
+
+  const refreshAll = useCallback(async () => {
+    const res = await fetch("/api/cards", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = (await res.json()) as {
+      cards: Card[];
+      isAdmin: boolean;
+    };
+    setCards(data.cards);
+    setIsAdmin(data.isAdmin);
+  }, []);
+
+  const countsByBlock = useMemo(() => {
+    const counts: Record<BlockType | "all", number> = {
+      all: cards.length,
+      "3d": 0,
+      link: 0,
+      prompt_x: 0,
+      video: 0,
+      image: 0,
+      note: 0,
+    };
+    for (const c of cards) {
+      counts[c.block_type] = (counts[c.block_type] ?? 0) + 1;
+    }
+    return counts;
+  }, [cards]);
+
+  const availableTags = useMemo(() => {
+    const freq = new Map<string, number>();
+    const scoped =
+      activeBlock === "all"
+        ? cards
+        : cards.filter((c) => c.block_type === activeBlock);
+    for (const c of scoped) {
+      for (const t of c.tags ?? []) {
+        const norm = t.trim().toLowerCase();
+        if (norm) freq.set(norm, (freq.get(norm) ?? 0) + 1);
+      }
+    }
+    return Array.from(freq.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([tag]) => tag);
+  }, [cards, activeBlock]);
+
+  const visibleCards = useMemo(() => {
+    let list = [...cards];
+
+    if (activeBlock !== "all") {
+      list = list.filter((c) => c.block_type === activeBlock);
+    }
+    if (favoritesOnly) {
+      list = list.filter((c) => c.is_favorite);
+    }
+    if (selectedTag) {
+      const target = selectedTag.toLowerCase();
+      list = list.filter((c) =>
+        (c.tags ?? []).some((t) => t.toLowerCase() === target)
+      );
+    }
+    if (selectedColor) {
+      list = list.filter((c) =>
+        (c.color_buckets ?? []).includes(selectedColor)
+      );
+    }
+    if (query.trim()) {
+      const terms = query.trim().toLowerCase().split(/\s+/);
+      list = list.filter((c) => {
+        const hay = [
+          c.title,
+          c.summary,
+          c.content,
+          c.author,
+          c.author_handle,
+          c.url,
+          ...(c.tags ?? []),
+          ...(c.stack ?? []),
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return terms.every((term) => hay.includes(term));
+      });
+    }
+
+    if (sort === "az") {
+      list.sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
+    } else if (sort === "favorites") {
+      list.sort(
+        (a, b) =>
+          Number(b.is_favorite) - Number(a.is_favorite) ||
+          b.created_at.localeCompare(a.created_at)
+      );
+    } else if (sort === "random") {
+      // Embaralhamento determinístico por seed para evitar flicker durante digitação
+      list.sort((a, b) => {
+        const ha = ((a.id.charCodeAt(0) + shuffleSeed * 31) * 2654435761) % 997;
+        const hb = ((b.id.charCodeAt(0) + shuffleSeed * 31) * 2654435761) % 997;
+        return ha - hb;
+      });
+    } else {
+      list.sort((a, b) => b.created_at.localeCompare(a.created_at));
+    }
+
+    return list;
+  }, [
+    cards,
+    activeBlock,
+    favoritesOnly,
+    selectedTag,
+    selectedColor,
+    query,
+    sort,
+    shuffleSeed,
+  ]);
+
+  const hasActiveFilters = Boolean(
+    query.trim() ||
+      activeBlock !== "all" ||
+      selectedTag ||
+      selectedColor ||
+      favoritesOnly
+  );
+
+  const clearFilters = () => {
+    setQuery("");
+    setActiveBlock("all");
+    setSelectedTag("");
+    setSelectedColor("");
+    setFavoritesOnly(false);
+    setSort("recent");
+  };
+
+  const handleQuickSave = async (text: string) => {
+    const res = await fetch("/api/cards", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        quickInput: text,
+        block_type:
+          activeBlock !== "all" && !/^https?:\/\//i.test(text)
+            ? activeBlock
+            : undefined,
+      }),
+    });
+
+    const data = (await res.json()) as { card?: Card; error?: string };
+    if (!res.ok || !data.card) {
+      throw new Error(data.error || "Não foi possível salvar.");
+    }
+    setCards((prev) => [data.card!, ...prev]);
+  };
+
+  const handleUpdateCard = async (
+    id: string,
+    patch: UpdateCardInput
+  ): Promise<Card> => {
+    const res = await fetch(`/api/cards/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch),
+    });
+    const data = (await res.json()) as { card?: Card; error?: string };
+    if (!res.ok || !data.card) {
+      throw new Error(data.error || "Erro ao atualizar card.");
+    }
+    setCards((prev) => prev.map((c) => (c.id === id ? data.card! : c)));
+    setSelectedCard((prev) => (prev?.id === id ? data.card! : prev));
+    return data.card;
+  };
+
+  const handleToggleFavorite = async (card: Card) => {
+    if (!isAdmin) return;
+    await handleUpdateCard(card.id, { is_favorite: !card.is_favorite });
+  };
+
+  const handleDeleteCard = async (id: string) => {
+    const res = await fetch(`/api/cards/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      const data = (await res.json()) as { error?: string };
+      throw new Error(data.error || "Erro ao excluir.");
+    }
+    setCards((prev) => prev.filter((c) => c.id !== id));
+    setSelectedCard(null);
+  };
+
+  const handleShuffle = () => {
+    setSort("random");
+    setShuffleSeed((s) => s + 1);
+  };
+
+  return (
+    <MotionProvider>
+      <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+        <LeftRail
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onShuffle={handleShuffle}
+          isRandomSort={sort === "random"}
+          isAdmin={isAdmin}
+          mode={mode}
+          onOpenAdmin={() => setAdminModalOpen(true)}
+        />
+
+        <main className="mx-auto max-w-[1680px] px-4 sm:px-8 md:pl-22">
+          <EditorialHeader
+            query={query}
+            onQueryChange={setQuery}
+            activeBlock={activeBlock}
+            onBlockChange={setActiveBlock}
+            countsByBlock={countsByBlock}
+            mode={mode}
+          />
+
+          <FilterStrip
+            totalVisible={visibleCards.length}
+            availableTags={availableTags}
+            selectedTag={selectedTag}
+            onTagChange={setSelectedTag}
+            selectedColor={selectedColor}
+            onColorChange={setSelectedColor}
+            favoritesOnly={favoritesOnly}
+            onToggleFavoritesOnly={() => setFavoritesOnly((f) => !f)}
+            sort={sort}
+            onSortChange={setSort}
+            onClearFilters={clearFilters}
+            hasActiveFilters={hasActiveFilters}
+          />
+
+          {visibleCards.length === 0 && !isAdmin ? (
+            <div className="flex flex-col items-center justify-center py-24 text-center">
+              <p className="font-serif-editorial text-3xl italic text-[var(--text-secondary)]">
+                Nada encontrado por aqui...
+              </p>
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="mt-4 rounded-full border border-[var(--border-hover)] px-4 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
+              >
+                Mostrar tudo
+              </button>
+            </div>
+          ) : (
+            <MasonryGrid
+              cards={visibleCards}
+              showQuickNote={isAdmin}
+              onQuickSave={handleQuickSave}
+              onSelectCard={setSelectedCard}
+              onToggleFavorite={handleToggleFavorite}
+              onTagClick={setSelectedTag}
+              isAdmin={isAdmin}
+            />
+          )}
+        </main>
+
+        <CardDetailModal
+          card={selectedCard}
+          isAdmin={isAdmin}
+          onClose={() => setSelectedCard(null)}
+          onUpdate={handleUpdateCard}
+          onDelete={handleDeleteCard}
+          onFilterByTag={setSelectedTag}
+          onFilterByColor={setSelectedColor}
+        />
+
+        <AdminLoginModal
+          open={adminModalOpen}
+          mode={mode}
+          isAdmin={isAdmin}
+          onClose={() => setAdminModalOpen(false)}
+          onSuccess={refreshAll}
+        />
+      </div>
+    </MotionProvider>
+  );
+}

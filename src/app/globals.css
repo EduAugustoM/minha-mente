@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #131419;
+  --bg-surface: #1b1d24;
+  --bg-surface-hover: #22252f;
+  --bg-elevated: rgba(27, 29, 36, 0.92);
+  --bg-rail: #101116;
+  --text-primary: #f2f3f7;
+  --text-secondary: #8a8f9e;
+  --text-tertiary: #5c6170;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(255, 255, 255, 0.14);
+  --accent: #ff6b4a;
+  --accent-soft: rgba(255, 107, 74, 0.14);
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="light"] {
+  --bg-canvas: #f6f5f2;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #faf9f6;
+  --bg-elevated: rgba(255, 255, 255, 0.94);
+  --bg-rail: #efede8;
+  --text-primary: #18191e;
+  --text-secondary: #5c606d;
+  --text-tertiary: #8d92a0;
+  --border-subtle: rgba(0, 0, 0, 0.07);
+  --border-hover: rgba(0, 0, 0, 0.16);
+  --accent: #e85838;
+  --accent-soft: rgba(232, 88, 56, 0.12);
+  --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    transition: background-color 220ms ease, color 220ms ease;
+    min-height: 100%;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Scrollbar minimalista */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
