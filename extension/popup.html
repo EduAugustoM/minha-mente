@@ -26,12 +26,22 @@
 
         <form id="login-form" class="stack">
           <label class="field">
-            <span>URL do App (Vercel ou local)</span>
+            <div class="field-head">
+              <span>URL do App (Vercel ou local)</span>
+              <div class="quick-links">
+                <button id="use-tab-url-btn" class="chip-btn" type="button">
+                  Usar esta aba
+                </button>
+                <button id="use-local-url-btn" class="chip-btn" type="button">
+                  Localhost
+                </button>
+              </div>
+            </div>
             <input
               id="app-url"
               type="url"
               required
-              placeholder="https://minha-mente.vercel.app"
+              placeholder="https://sua-url.vercel.app"
             />
           </label>
 
@@ -41,7 +51,7 @@
               id="email"
               type="email"
               required
-              placeholder="e.duardoaugusto@hotmail.com"
+              placeholder="seu@email.com"
             />
           </label>
 

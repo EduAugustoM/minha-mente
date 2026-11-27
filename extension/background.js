@@ -1,4 +1,28 @@
-const DEFAULT_APP_URL = "https://minha-mente.vercel.app";
+const DEFAULT_APP_URL = "";
+const WRONG_DEFAULT_URL = "https://minha-mente.vercel.app";
+
+function normalizeAppUrl(raw) {
+  const trimmed = String(raw || "").trim();
+  if (!trimmed) return "";
+
+  const withScheme = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(trimmed)
+      ? `http://${trimmed}`
+      : `https://${trimmed}`;
+
+  try {
+    const parsed = new URL(withScheme);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      throw new Error("invalid protocol");
+    }
+    return parsed.origin;
+  } catch {
+    throw new Error(
+      "URL do app inválida. Informe algo como https://seu-app.vercel.app ou http://localhost:3000."
+    );
+  }
+}
 
 function arrayBufferToBase64(buffer) {
   const bytes = new Uint8Array(buffer);
@@ -19,8 +43,22 @@ async function getConfig() {
     "email",
     "mode",
   ]);
+  let appUrl = DEFAULT_APP_URL;
+  if (stored.appUrl) {
+    try {
+      const normalized = normalizeAppUrl(stored.appUrl);
+      if (normalized === WRONG_DEFAULT_URL) {
+        await chrome.storage.local.remove("appUrl");
+        appUrl = "";
+      } else {
+        appUrl = normalized;
+      }
+    } catch {
+      appUrl = "";
+    }
+  }
   return {
-    appUrl: (stored.appUrl || DEFAULT_APP_URL).replace(/\/+$/, ""),
+    appUrl,
     accessToken: stored.accessToken || null,
     refreshToken: stored.refreshToken || null,
     expiresAt: stored.expiresAt || 0,
@@ -31,6 +69,9 @@ async function getConfig() {
 
 async function ensureToken() {
   const cfg = await getConfig();
+  if (!cfg?.appUrl) {
+    throw new Error("URL do app não configurada. Clique no ícone da extensão para conectar.");
+  }
   if (!cfg.accessToken) return null;
 
   const nowSec = Math.floor(Date.now() / 1000);
@@ -97,6 +138,9 @@ async function showToast(tabId, text, isError = false) {
 
 async function sendClip(payload) {
   const cfg = await ensureToken();
+  if (!cfg?.appUrl) {
+    throw new Error("URL do app não configurada. Clique no ícone da extensão para conectar.");
+  }
   if (!cfg?.accessToken) {
     throw new Error("Extensão não conectada. Clique no ícone para entrar.");
   }
@@ -296,7 +340,12 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     }
 
     if (message?.type === "LOGIN") {
-      const appUrl = String(message.appUrl || DEFAULT_APP_URL).replace(/\/+$/, "");
+      const appUrl = normalizeAppUrl(message.appUrl);
+      if (!appUrl) {
+        throw new Error(
+          "Informe a URL real do seu Minha Mente na Vercel (ou http://localhost:3000)."
+        );
+      }
       const res = await fetch(`${appUrl}/api/extension/auth`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -308,6 +357,11 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        if (res.status === 404) {
+          throw new Error(
+            `Rota /api/extension/auth não encontrada (404) em ${appUrl}. Confirme se esta é realmente a URL do seu deploy do Minha Mente na Vercel (ou http://localhost:3000).`
+          );
+        }
         throw new Error(data.error || `Erro HTTP ${res.status}`);
       }
       await chrome.storage.local.set({

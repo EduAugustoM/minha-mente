@@ -3,6 +3,8 @@ const clipView = document.getElementById("clip-view");
 const openAppBtn = document.getElementById("open-app-btn");
 const loginForm = document.getElementById("login-form");
 const appUrlInput = document.getElementById("app-url");
+const useTabUrlBtn = document.getElementById("use-tab-url-btn");
+const useLocalUrlBtn = document.getElementById("use-local-url-btn");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const loginError = document.getElementById("login-error");
@@ -20,8 +22,23 @@ const record3DBtn = document.getElementById("record-3d-btn");
 const userEmailEl = document.getElementById("user-email");
 const logoutBtn = document.getElementById("logout-btn");
 
-let currentAppUrl = "https://minha-mente.vercel.app";
+let currentAppUrl = "";
 let capturedScreenshot = null;
+
+function normalizeOrigin(raw) {
+  const trimmed = String(raw || "").trim();
+  if (!trimmed) return "";
+  const withScheme = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(trimmed)
+      ? `http://${trimmed}`
+      : `https://${trimmed}`;
+  const parsed = new URL(withScheme);
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    throw new Error("URL inválida");
+  }
+  return parsed.origin;
+}
 
 function showStatus(msg, isError = false) {
   clipStatus.textContent = msg;
@@ -82,7 +99,7 @@ async function initClipView(state) {
 
 async function bootstrap() {
   const state = await chrome.runtime.sendMessage({ type: "GET_STATE" });
-  currentAppUrl = state.appUrl || currentAppUrl;
+  currentAppUrl = state.appUrl || "";
   appUrlInput.value = currentAppUrl;
 
   if (state.accessToken) {
@@ -90,11 +107,62 @@ async function bootstrap() {
   } else {
     clipView.hidden = true;
     loginView.hidden = false;
+    if (!currentAppUrl) {
+      try {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        if (
+          tab?.url &&
+          /^https?:\/\//i.test(tab.url) &&
+          String(tab.title || "").toLowerCase().includes("minha mente")
+        ) {
+          appUrlInput.value = new URL(tab.url).origin;
+        }
+      } catch {
+        // ignora se não houver aba elegível
+      }
+    }
   }
 }
 
+useTabUrlBtn.addEventListener("click", async () => {
+  loginError.hidden = true;
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab?.url && /^https?:\/\//i.test(tab.url)) {
+      appUrlInput.value = new URL(tab.url).origin;
+      return;
+    }
+  } catch {
+    // cai no erro abaixo
+  }
+  loginError.textContent =
+    "Abra primeiro o seu Minha Mente em uma aba ou digite a URL.";
+  loginError.hidden = false;
+});
+
+useLocalUrlBtn.addEventListener("click", () => {
+  loginError.hidden = true;
+  appUrlInput.value = "http://localhost:3000";
+});
+
 openAppBtn.addEventListener("click", () => {
-  chrome.tabs.create({ url: currentAppUrl });
+  const target = (appUrlInput.value.trim() || currentAppUrl).trim();
+  if (!target) {
+    loginError.textContent =
+      "Informe primeiro a URL real do seu Minha Mente na Vercel (ou clique em Localhost).";
+    loginError.hidden = false;
+    appUrlInput.focus();
+    return;
+  }
+  try {
+    const url = normalizeOrigin(target);
+    chrome.tabs.create({ url });
+  } catch {
+    loginError.textContent =
+      "URL do app inválida. Informe algo como https://seu-app.vercel.app ou http://localhost:3000.";
+    loginError.hidden = false;
+    appUrlInput.focus();
+  }
 });
 
 loginForm.addEventListener("submit", async (e) => {
@@ -116,6 +184,7 @@ loginForm.addEventListener("submit", async (e) => {
     }
 
     currentAppUrl = res.appUrl;
+    appUrlInput.value = res.appUrl;
     await initClipView(res);
   } catch (err) {
     loginError.textContent = err instanceof Error ? err.message : "Erro ao entrar.";

@@ -17,7 +17,7 @@ Acervo visual minimalista e organizado para salvar **cenas 3D com prévia em mov
 1. Abra `chrome://extensions` no Google Chrome.
 2. Ative **Modo do desenvolvedor** (canto superior direito).
 3. Clique em **Carregar sem compactação** e selecione a pasta [`extension/`](./extension).
-4. Fixe o ícone **m** na barra do Chrome, clique nele, informe a URL do seu app na Vercel (ex: `https://minha-mente.vercel.app`) e entre com seu e-mail e senha de administrador uma única vez.
+4. Fixe o ícone **m** na barra do Chrome, clique nele, informe a URL do seu app na Vercel (ex: `https://<sua-url-na-vercel>.vercel.app`) e entre com seu e-mail e senha de administrador uma única vez.
 
 > **Atalhos da extensão:** `Alt+S` salva a aba atual na hora; botão direito em qualquer imagem, link ou texto selecionado salva direto no Minha Mente.
 
