@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { BLOCKS, type BlockType } from "@/types/card";
 
 interface EditorialHeaderProps {
@@ -11,6 +11,7 @@ interface EditorialHeaderProps {
   onBlockChange: (block: BlockType | "all") => void;
   countsByBlock: Record<BlockType | "all", number>;
   mode: "supabase" | "local";
+  onOpenQuickNote: () => void;
 }
 
 export function EditorialHeader({
@@ -20,24 +21,31 @@ export function EditorialHeader({
   onBlockChange,
   countsByBlock,
   mode,
+  onOpenQuickNote,
 }: EditorialHeaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.key === "/" &&
-        !["INPUT", "TEXTAREA", "SELECT"].includes(
-          (document.activeElement?.tagName || "").toUpperCase()
-        )
-      ) {
+      const targetTag = (document.activeElement?.tagName || "").toUpperCase();
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(targetTag)) return;
+
+      if (e.key === "/") {
         e.preventDefault();
         inputRef.current?.focus();
+      } else if (
+        (e.key === "n" || e.key === "N") &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey
+      ) {
+        e.preventDefault();
+        onOpenQuickNote();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [onOpenQuickNote]);
 
   return (
     <header id="top" className="pt-6 pb-4 sm:pt-8">
@@ -71,10 +79,23 @@ export function EditorialHeader({
           </div>
         </div>
 
-        {/* Abas dos Blocos + Indicador discreto de modo */}
-        <div className="flex flex-col items-start gap-2 lg:items-end">
-          <div className="flex items-center gap-2 text-[11px] text-[var(--text-tertiary)]">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-2.5 py-0.5">
+        {/* Abas dos Blocos + Nova Nota + Indicador de modo */}
+        <div className="flex flex-col items-start gap-2.5 lg:items-end">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-tertiary)]">
+            <button
+              type="button"
+              onClick={onOpenQuickNote}
+              title="Criar nova nota rápida (tecla N)"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3 py-1 text-[11px] font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-white"
+            >
+              <Plus className="h-3 w-3" />
+              <span>Nova nota</span>
+              <kbd className="font-mono-code ml-0.5 hidden opacity-70 sm:inline">
+                N
+              </kbd>
+            </button>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-2.5 py-1">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
                   mode === "supabase" ? "bg-emerald-400" : "bg-amber-400"

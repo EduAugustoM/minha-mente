@@ -13,7 +13,8 @@ import { CardNote } from "@/components/cards/CardNote";
 interface MasonryGridProps {
   cards: Card[];
   showQuickNote: boolean;
-  onQuickSave: (text: string) => Promise<void>;
+  onQuickSave: (payload: { title?: string; content: string }) => Promise<void>;
+  onExpandQuickNote: (draft: { title: string; content: string }) => void;
   onSelectCard: (card: Card) => void;
   onToggleFavorite: (card: Card) => void;
   onTagClick: (tag: string) => void;
@@ -32,6 +33,7 @@ export function MasonryGrid({
   cards,
   showQuickNote,
   onQuickSave,
+  onExpandQuickNote,
   onSelectCard,
   onToggleFavorite,
   onTagClick,
@@ -96,7 +98,12 @@ export function MasonryGrid({
         <div key={colIdx} className="flex min-w-0 flex-col gap-4">
           {items.map((entry) =>
             entry.kind === "quick" ? (
-              <QuickNoteCard key="quick-note" onSave={onQuickSave} />
+              <QuickNoteCard
+                key="quick-note"
+                isAdmin={isAdmin}
+                onSave={onQuickSave}
+                onExpand={onExpandQuickNote}
+              />
             ) : (
               renderCard(entry.card)
             )

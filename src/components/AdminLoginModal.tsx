@@ -7,14 +7,16 @@ interface AdminLoginModalProps {
   open: boolean;
   mode: "supabase" | "local";
   isAdmin: boolean;
+  reason?: string | null;
   onClose: () => void;
-  onSuccess: () => void;
+  onSuccess: () => void | Promise<void>;
 }
 
 export function AdminLoginModal({
   open,
   mode,
   isAdmin,
+  reason,
   onClose,
   onSuccess,
 }: AdminLoginModalProps) {
@@ -41,8 +43,8 @@ export function AdminLoginModal({
         setError(data.error || "Falha ao entrar.");
         return;
       }
-      onSuccess();
       onClose();
+      await onSuccess();
     } catch {
       setError("Erro de rede ao tentar autenticar.");
     } finally {
@@ -131,6 +133,11 @@ export function AdminLoginModal({
           </div>
         ) : (
           <form onSubmit={handleLogin} className="space-y-3">
+            {reason && (
+              <p className="rounded-xl border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--accent)]">
+                {reason}
+              </p>
+            )}
             <div>
               <label className="mb-1 block text-xs text-[var(--text-secondary)]">
                 E-mail

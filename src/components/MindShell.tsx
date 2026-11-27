@@ -15,11 +15,19 @@ import { FilterStrip } from "@/components/FilterStrip";
 import { MasonryGrid } from "@/components/MasonryGrid";
 import { CardDetailModal } from "@/components/CardDetailModal";
 import { AdminLoginModal } from "@/components/AdminLoginModal";
+import { QuickNoteModal, type QuickNotePayload } from "@/components/QuickNoteModal";
 
 interface MindShellProps {
   initialCards: Card[];
   initialMode: "supabase" | "local";
   initialIsAdmin: boolean;
+}
+
+interface PendingQuickDraft {
+  title?: string;
+  content: string;
+  tags?: string[];
+  is_private?: boolean;
 }
 
 export function MindShell({
@@ -42,6 +50,16 @@ export function MindShell({
 
   const [selectedCard, setSelectedCard] = useState<Card | null>(null);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [loginReason, setLoginReason] = useState<string | null>(null);
+
+  const [quickNoteModalOpen, setQuickNoteModalOpen] = useState(false);
+  const [quickNoteDraft, setQuickNoteDraft] = useState<{
+    title: string;
+    content: string;
+  }>({ title: "", content: "" });
+  const [pendingNoteDraft, setPendingNoteDraft] =
+    useState<PendingQuickDraft | null>(null);
+
   const [visibleCount, setVisibleCount] = useState(24);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
@@ -163,7 +181,6 @@ export function MindShell({
           b.created_at.localeCompare(a.created_at)
       );
     } else if (sort === "random") {
-      // Embaralhamento determinístico por seed para evitar flicker durante digitação
       list.sort((a, b) => {
         const ha = ((a.id.charCodeAt(0) + shuffleSeed * 31) * 2654435761) % 997;
         const hb = ((b.id.charCodeAt(0) + shuffleSeed * 31) * 2654435761) % 997;
@@ -227,17 +244,24 @@ export function MindShell({
     setSort("recent");
   };
 
-  const handleQuickSave = async (text: string) => {
+  const persistNoteOrLink = useCallback(async (payload: PendingQuickDraft) => {
+    const trimmed = payload.content.trim();
+    const isUrl = /^https?:\/\/\S+$/i.test(trimmed);
+
+    const requestBody = isUrl
+      ? { quickInput: trimmed }
+      : {
+          block_type: "note" as const,
+          title: payload.title,
+          content: trimmed,
+          tags: payload.tags?.length ? payload.tags : ["nota"],
+          is_private: Boolean(payload.is_private),
+        };
+
     const res = await fetch("/api/cards", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        quickInput: text,
-        block_type:
-          activeBlock !== "all" && !/^https?:\/\//i.test(text)
-            ? activeBlock
-            : undefined,
-      }),
+      body: JSON.stringify(requestBody),
     });
 
     const data = (await res.json()) as { card?: Card; error?: string };
@@ -245,6 +269,44 @@ export function MindShell({
       throw new Error(data.error || "Não foi possível salvar.");
     }
     setCards((prev) => [data.card!, ...prev]);
+  }, []);
+
+  const handleQuickSave = async (payload: {
+    title?: string;
+    content: string;
+  }) => {
+    if (!isAdmin && mode === "supabase") {
+      setPendingNoteDraft(payload);
+      setLoginReason("Entre com sua conta para salvar sua nota na nuvem.");
+      setAdminModalOpen(true);
+      return;
+    }
+    await persistNoteOrLink(payload);
+  };
+
+  const handleModalNoteSave = async (payload: QuickNotePayload) => {
+    if (!isAdmin && mode === "supabase") {
+      setPendingNoteDraft(payload);
+      setQuickNoteModalOpen(false);
+      setLoginReason("Entre com sua conta para salvar sua nota na nuvem.");
+      setAdminModalOpen(true);
+      return;
+    }
+    await persistNoteOrLink(payload);
+    setQuickNoteDraft({ title: "", content: "" });
+  };
+
+  const handleAuthSuccess = async () => {
+    await refreshAll();
+    if (pendingNoteDraft) {
+      try {
+        await persistNoteOrLink(pendingNoteDraft);
+      } finally {
+        setPendingNoteDraft(null);
+        setQuickNoteDraft({ title: "", content: "" });
+      }
+    }
+    setLoginReason(null);
   };
 
   const handleUpdateCard = async (
@@ -285,6 +347,8 @@ export function MindShell({
     setShuffleSeed((s) => s + 1);
   };
 
+  const showQuickNoteCard = activeBlock === "all" || activeBlock === "note";
+
   return (
     <MotionProvider>
       <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
@@ -295,7 +359,10 @@ export function MindShell({
           isRandomSort={sort === "random"}
           isAdmin={isAdmin}
           mode={mode}
-          onOpenAdmin={() => setAdminModalOpen(true)}
+          onOpenAdmin={() => {
+            setLoginReason(null);
+            setAdminModalOpen(true);
+          }}
         />
 
         <main className="mx-auto max-w-[1680px] px-4 sm:px-8 md:pl-22">
@@ -306,6 +373,10 @@ export function MindShell({
             onBlockChange={setActiveBlock}
             countsByBlock={countsByBlock}
             mode={mode}
+            onOpenQuickNote={() => {
+              setQuickNoteDraft({ title: "", content: "" });
+              setQuickNoteModalOpen(true);
+            }}
           />
 
           <FilterStrip
@@ -323,7 +394,7 @@ export function MindShell({
             hasActiveFilters={hasActiveFilters}
           />
 
-          {visibleCards.length === 0 && !isAdmin ? (
+          {visibleCards.length === 0 && !showQuickNoteCard ? (
             <div className="flex flex-col items-center justify-center py-24 text-center">
               <p className="font-serif-editorial text-3xl italic text-[var(--text-secondary)]">
                 Nada encontrado por aqui...
@@ -340,8 +411,12 @@ export function MindShell({
             <>
               <MasonryGrid
                 cards={renderedCards}
-                showQuickNote={isAdmin}
+                showQuickNote={showQuickNoteCard}
                 onQuickSave={handleQuickSave}
+                onExpandQuickNote={(draft) => {
+                  setQuickNoteDraft(draft);
+                  setQuickNoteModalOpen(true);
+                }}
                 onSelectCard={setSelectedCard}
                 onToggleFavorite={handleToggleFavorite}
                 onTagClick={setSelectedTag}
@@ -366,10 +441,23 @@ export function MindShell({
           )}
         </main>
 
+        <QuickNoteModal
+          open={quickNoteModalOpen}
+          initialTitle={quickNoteDraft.title}
+          initialContent={quickNoteDraft.content}
+          isAdmin={isAdmin}
+          onClose={() => setQuickNoteModalOpen(false)}
+          onSave={handleModalNoteSave}
+        />
+
         <CardDetailModal
           card={selectedCard}
           isAdmin={isAdmin}
           onClose={() => setSelectedCard(null)}
+          onRequestLogin={() => {
+            setLoginReason("Entre com sua conta para editar este card.");
+            setAdminModalOpen(true);
+          }}
           onUpdate={handleUpdateCard}
           onDelete={handleDeleteCard}
           onFilterByTag={setSelectedTag}
@@ -380,8 +468,12 @@ export function MindShell({
           open={adminModalOpen}
           mode={mode}
           isAdmin={isAdmin}
-          onClose={() => setAdminModalOpen(false)}
-          onSuccess={refreshAll}
+          reason={loginReason}
+          onClose={() => {
+            setAdminModalOpen(false);
+            setLoginReason(null);
+          }}
+          onSuccess={handleAuthSuccess}
         />
       </div>
     </MotionProvider>

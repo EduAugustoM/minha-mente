@@ -197,17 +197,35 @@ export async function buildCardPayload(input: CreateCardInput): Promise<Card> {
     } else {
       const firstLine = raw.split("\n")[0]?.trim() || "Nota rápida";
       prepared = {
+        ...input,
         block_type: input.block_type ?? "note",
-        title: input.title || firstLine.slice(0, 72),
+        title: input.title?.trim() || firstLine.slice(0, 72),
         content: raw,
         summary: raw.length > 140 ? `${raw.slice(0, 140)}...` : null,
-        author: "Nota rápida",
-        aspect_ratio: 1.05,
+        author: input.author ?? "Nota rápida",
+        aspect_ratio: input.aspect_ratio ?? 1.05,
         tags: input.tags?.length ? input.tags : ["nota"],
-        color_buckets: ["dark"],
+        color_buckets: input.color_buckets?.length ? input.color_buckets : ["dark"],
         preview_status: "ready",
       };
     }
+  } else if (prepared.block_type === "note") {
+    const contentText = (prepared.content || "").trim();
+    const firstLine = contentText.split("\n")[0]?.trim() || "Nota rápida";
+    prepared = {
+      ...prepared,
+      title: prepared.title?.trim() || firstLine.slice(0, 72),
+      summary:
+        prepared.summary ??
+        (contentText.length > 140 ? `${contentText.slice(0, 140)}...` : null),
+      author: prepared.author ?? "Nota rápida",
+      aspect_ratio: prepared.aspect_ratio ?? 1.05,
+      tags: prepared.tags?.length ? prepared.tags : ["nota"],
+      color_buckets: prepared.color_buckets?.length
+        ? prepared.color_buckets
+        : ["dark"],
+      preview_status: "ready",
+    };
   }
 
   const now = new Date().toISOString();

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -9,7 +9,9 @@ import {
   EyeOff,
   Heart,
   Loader2,
+  Lock,
   Plus,
+  Save,
   Trash2,
   X,
 } from "lucide-react";
@@ -27,6 +29,7 @@ interface CardDetailModalProps {
   card: Card | null;
   isAdmin: boolean;
   onClose: () => void;
+  onRequestLogin: () => void;
   onUpdate: (id: string, patch: UpdateCardInput) => Promise<Card>;
   onDelete: (id: string) => Promise<void>;
   onFilterByTag: (tag: string) => void;
@@ -37,6 +40,7 @@ export function CardDetailModal({
   card,
   isAdmin,
   onClose,
+  onRequestLogin,
   onUpdate,
   onDelete,
   onFilterByTag,
@@ -49,17 +53,34 @@ export function CardDetailModal({
   const [newTag, setNewTag] = useState("");
   const [blockType, setBlockType] = useState<BlockType>("link");
   const [saving, setSaving] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<"idle" | "dirty" | "saved">("idle");
   const [deleting, setDeleting] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  const autosaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastSavedRef = useRef<{ title: string; content: string; summary: string }>({
+    title: "",
+    content: "",
+    summary: "",
+  });
+
   useEffect(() => {
     if (!card) return;
-    setTitle(card.title);
-    setSummary(card.summary || "");
-    setContent(card.content || "");
+    const initTitle = card.title;
+    const initSummary = card.summary || "";
+    const initContent = card.content || "";
+    setTitle(initTitle);
+    setSummary(initSummary);
+    setContent(initContent);
     setTags(card.tags || []);
     setBlockType(card.block_type);
     setNewTag("");
+    setSaveStatus("idle");
+    lastSavedRef.current = {
+      title: initTitle,
+      content: initContent,
+      summary: initSummary,
+    };
   }, [card]);
 
   useEffect(() => {
@@ -71,6 +92,74 @@ export function CardDetailModal({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [card, onClose]);
 
+  const persistCardEdits = useCallback(
+    async (
+      targetCard: Card,
+      nextTitle: string,
+      nextSummary: string,
+      nextContent: string
+    ) => {
+      if (!isAdmin) return;
+      const trimmedTitle = nextTitle.trim() || targetCard.title;
+      const trimmedContent = nextContent.trim();
+      const computedSummary =
+        targetCard.block_type === "note"
+          ? trimmedContent.length > 140
+            ? `${trimmedContent.slice(0, 140)}...`
+            : null
+          : nextSummary.trim() || null;
+
+      if (
+        trimmedTitle === lastSavedRef.current.title &&
+        nextContent === lastSavedRef.current.content &&
+        (targetCard.block_type === "note" || nextSummary === lastSavedRef.current.summary)
+      ) {
+        return;
+      }
+
+      setSaving(true);
+      try {
+        await onUpdate(targetCard.id, {
+          title: trimmedTitle,
+          summary: computedSummary,
+          content: trimmedContent || null,
+          tags,
+          block_type: blockType,
+        });
+        lastSavedRef.current = {
+          title: trimmedTitle,
+          content: nextContent,
+          summary: nextSummary,
+        };
+        setSaveStatus("saved");
+      } finally {
+        setSaving(false);
+      }
+    },
+    [isAdmin, onUpdate, tags, blockType]
+  );
+
+  // Autosave com debounce para notas editadas inline
+  useEffect(() => {
+    if (!card || !isAdmin || card.block_type !== "note") return;
+
+    const isDirty =
+      title !== lastSavedRef.current.title ||
+      content !== lastSavedRef.current.content;
+
+    if (!isDirty) return;
+
+    setSaveStatus("dirty");
+    if (autosaveTimerRef.current) clearTimeout(autosaveTimerRef.current);
+    autosaveTimerRef.current = setTimeout(() => {
+      void persistCardEdits(card, title, summary, content);
+    }, 900);
+
+    return () => {
+      if (autosaveTimerRef.current) clearTimeout(autosaveTimerRef.current);
+    };
+  }, [card, isAdmin, title, content, summary, persistCardEdits]);
+
   if (!card) return null;
 
   const domain = getDomainLabel(card.url);
@@ -78,19 +167,8 @@ export function CardDetailModal({
     BLOCKS.find((b) => b.key === card.block_type)?.label || card.block_type;
 
   const handleSaveChanges = async () => {
-    if (!isAdmin || saving) return;
-    setSaving(true);
-    try {
-      await onUpdate(card.id, {
-        title: title.trim() || card.title,
-        summary: summary.trim() || null,
-        content: content.trim() || null,
-        tags,
-        block_type: blockType,
-      });
-    } finally {
-      setSaving(false);
-    }
+    if (autosaveTimerRef.current) clearTimeout(autosaveTimerRef.current);
+    await persistCardEdits(card, title, summary, content);
   };
 
   const handleAddTag = async () => {
@@ -158,8 +236,8 @@ export function CardDetailModal({
           <X className="h-4 w-4" />
         </button>
 
-        {/* Coluna Esquerda: Mídia / Player / Prompt */}
-        <div className="flex max-h-[52vh] items-center justify-center overflow-y-auto border-b border-[var(--border-subtle)] bg-black/35 p-5 lg:max-h-[90vh] lg:border-r lg:border-b-0">
+        {/* Coluna Esquerda: Mídia / Player / Prompt / Editor de Nota */}
+        <div className="flex max-h-[56vh] items-center justify-center overflow-y-auto border-b border-[var(--border-subtle)] bg-black/35 p-5 lg:max-h-[90vh] lg:border-r lg:border-b-0">
           {card.block_type === "3d" && (
             <div className="flex w-full flex-col gap-3">
               {card.video_loop_url ? (
@@ -231,7 +309,10 @@ export function CardDetailModal({
                   rel="noopener noreferrer"
                   className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[var(--border-hover)] px-4 py-1.5 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
                 >
-                  <span>Abrir no {card.platform === "instagram" ? "Instagram" : "YouTube"}</span>
+                  <span>
+                    Abrir no{" "}
+                    {card.platform === "instagram" ? "Instagram" : "YouTube"}
+                  </span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               )}
@@ -249,42 +330,127 @@ export function CardDetailModal({
               )}
 
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
-                <div className="mb-3 flex items-center justify-between gap-2">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono-code text-[11px] text-[var(--text-tertiary)] uppercase">
                     Prompt completo
                   </span>
-                  <button
-                    type="button"
-                    onClick={handleCopyPrompt}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                      copied
-                        ? "bg-emerald-500/20 text-emerald-400"
-                        : "bg-[var(--text-primary)] text-[var(--bg-canvas)]"
-                    }`}
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" />
-                        <span>Prompt copiado!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        <span>Copiar prompt</span>
-                      </>
+                  <div className="flex items-center gap-2">
+                    {isAdmin && (
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={handleSaveChanges}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hover)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
+                      >
+                        <Save className="h-3 w-3" />
+                        <span>Salvar</span>
+                      </button>
                     )}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyPrompt}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                        copied
+                          ? "bg-emerald-500/20 text-emerald-400"
+                          : "bg-[var(--text-primary)] text-[var(--bg-canvas)]"
+                      }`}
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" />
+                          <span>Prompt copiado!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>Copiar prompt</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
-                <pre className="font-mono-code whitespace-pre-wrap text-[13px] leading-relaxed text-[var(--text-primary)]">
-                  {content || summary || title}
-                </pre>
+                {isAdmin ? (
+                  <textarea
+                    value={content}
+                    onChange={(e) => setContent(e.target.value)}
+                    rows={8}
+                    className="font-mono-code w-full resize-y bg-transparent text-[13px] leading-relaxed text-[var(--text-primary)] focus:outline-none"
+                  />
+                ) : (
+                  <pre className="font-mono-code whitespace-pre-wrap text-[13px] leading-relaxed text-[var(--text-primary)]">
+                    {content || summary || title}
+                  </pre>
+                )}
               </div>
             </div>
           )}
 
-          {(card.block_type === "link" ||
-            card.block_type === "image" ||
-            card.block_type === "note") && (
+          {card.block_type === "note" && (
+            <div className="flex w-full flex-col gap-3 self-stretch">
+              {isAdmin ? (
+                <div className="flex h-full flex-col gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5">
+                  <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+                    <span className="font-mono-code text-[10px] tracking-wider text-[var(--accent)] uppercase">
+                      Editor da nota
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono-code text-[11px] text-[var(--text-tertiary)]">
+                        {saving
+                          ? "Salvando..."
+                          : saveStatus === "dirty"
+                            ? "Alterações pendentes"
+                            : saveStatus === "saved"
+                              ? "Salvo"
+                              : ""}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={handleSaveChanges}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-3 py-1 text-xs font-medium text-[var(--bg-canvas)] transition-opacity hover:opacity-90 disabled:opacity-40"
+                      >
+                        {saving ? (
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                        ) : (
+                          <Save className="h-3 w-3" />
+                        )}
+                        <span>Salvar</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <input
+                    type="text"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder="Título da nota..."
+                    className="font-serif-editorial w-full bg-transparent text-2xl leading-tight text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none sm:text-3xl"
+                  />
+
+                  <textarea
+                    value={content}
+                    onChange={(e) => setContent(e.target.value)}
+                    onKeyDown={(e) => {
+                      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                        e.preventDefault();
+                        void handleSaveChanges();
+                      }
+                    }}
+                    placeholder="Escreva livremente..."
+                    className="min-h-[300px] w-full flex-1 resize-y bg-transparent text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+                  />
+                </div>
+              ) : (
+                <div className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6">
+                  <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-primary)]">
+                    {content || summary || card.title}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {(card.block_type === "link" || card.block_type === "image") && (
             <div className="flex w-full flex-col gap-4">
               {card.thumb_url ? (
                 <img
@@ -304,7 +470,7 @@ export function CardDetailModal({
         </div>
 
         {/* Coluna Direita: Metadados & Edição */}
-        <div className="flex max-h-[38vh] flex-col justify-between overflow-y-auto p-6 lg:max-h-[90vh]">
+        <div className="flex max-h-[34vh] flex-col justify-between overflow-y-auto p-6 lg:max-h-[90vh]">
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-2 pr-8">
               <span className="font-mono-code rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent)]">
@@ -322,52 +488,46 @@ export function CardDetailModal({
               )}
             </div>
 
-            {isAdmin ? (
-              <input
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                onBlur={handleSaveChanges}
-                className="font-serif-editorial w-full bg-transparent text-2xl leading-tight text-[var(--text-primary)] focus:outline-none sm:text-3xl"
-              />
-            ) : (
+            {card.block_type !== "note" &&
+              (isAdmin ? (
+                <input
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  onBlur={handleSaveChanges}
+                  className="font-serif-editorial w-full bg-transparent text-2xl leading-tight text-[var(--text-primary)] focus:outline-none sm:text-3xl"
+                />
+              ) : (
+                <h2 className="font-serif-editorial text-2xl leading-tight text-[var(--text-primary)] sm:text-3xl">
+                  {card.title}
+                </h2>
+              ))}
+
+            {card.block_type === "note" && !isAdmin && (
               <h2 className="font-serif-editorial text-2xl leading-tight text-[var(--text-primary)] sm:text-3xl">
                 {card.title}
               </h2>
             )}
 
-            {/* Resumo / Notas pessoais */}
-            <div className="flex flex-col gap-1.5">
-              <label className="font-mono-code text-[10px] tracking-wider text-[var(--text-tertiary)] uppercase">
-                Anotações & Resumo
-              </label>
-              {isAdmin ? (
-                <textarea
-                  value={summary}
-                  onChange={(e) => setSummary(e.target.value)}
-                  onBlur={handleSaveChanges}
-                  rows={3}
-                  placeholder="Adicione suas notas sobre esta referência..."
-                  className="w-full resize-none rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-[13px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:border-[var(--border-hover)] focus:outline-none"
-                />
-              ) : (
-                <p className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                  {card.summary || "Sem anotações adicionais."}
-                </p>
-              )}
-            </div>
-
-            {isAdmin && card.block_type === "note" && (
+            {/* Resumo / Notas pessoais para itens que não são bloco note */}
+            {card.block_type !== "note" && (
               <div className="flex flex-col gap-1.5">
                 <label className="font-mono-code text-[10px] tracking-wider text-[var(--text-tertiary)] uppercase">
-                  Conteúdo da nota
+                  Anotações & Resumo
                 </label>
-                <textarea
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  onBlur={handleSaveChanges}
-                  rows={5}
-                  className="w-full resize-none rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-[13px] leading-relaxed text-[var(--text-primary)] focus:border-[var(--border-hover)] focus:outline-none"
-                />
+                {isAdmin ? (
+                  <textarea
+                    value={summary}
+                    onChange={(e) => setSummary(e.target.value)}
+                    onBlur={handleSaveChanges}
+                    rows={3}
+                    placeholder="Adicione suas notas sobre esta referência..."
+                    className="w-full resize-none rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-[13px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:border-[var(--border-hover)] focus:outline-none"
+                  />
+                ) : (
+                  <p className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                    {card.summary || "Sem anotações adicionais."}
+                  </p>
+                )}
               </div>
             )}
 
@@ -516,7 +676,7 @@ export function CardDetailModal({
               )}
             </div>
 
-            {isAdmin && (
+            {isAdmin ? (
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
@@ -574,6 +734,15 @@ export function CardDetailModal({
                   )}
                 </button>
               </div>
+            ) : (
+              <button
+                type="button"
+                onClick={onRequestLogin}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hover)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
+              >
+                <Lock className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <span>Entrar para editar</span>
+              </button>
             )}
           </div>
         </div>
