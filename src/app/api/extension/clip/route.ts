@@ -4,10 +4,7 @@ import crypto from "crypto";
 import sharp from "sharp";
 import { NextRequest, NextResponse } from "next/server";
 import { corsHeaders, getSupabaseClientFromBearer } from "@/lib/supabase/bearer";
-import {
-  createSupabaseAdminClient,
-  isSupabaseConfigured,
-} from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/server";
 import {
   detectLinkKind,
   enrichUrlForQuickSave,
@@ -229,8 +226,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ card: created }, { status: 201, headers });
     }
 
-    const storageClient = createSupabaseAdminClient() ?? bearerAuth!.client;
-    const dbClient = createSupabaseAdminClient() ?? bearerAuth!.client;
+    const storageClient = bearerAuth!.client;
+    const dbClient = bearerAuth!.client;
 
     let thumbUrl = baseEnriched?.thumb_url ?? null;
     let videoLoopUrl: string | null = null;

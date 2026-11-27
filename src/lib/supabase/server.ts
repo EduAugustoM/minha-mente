@@ -43,15 +43,39 @@ export async function createSupabaseServerClient() {
   });
 }
 
+function isValidServiceRoleKey(key: string): boolean {
+  const trimmed = key.trim();
+  if (!trimmed) return false;
+
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+  if (anonKey && trimmed === anonKey) return false;
+  if (trimmed.startsWith("sb_publishable_")) return false;
+  if (trimmed.startsWith("sb_secret_")) return true;
+
+  const parts = trimmed.split(".");
+  if (parts.length === 3) {
+    try {
+      const payload = JSON.parse(
+        Buffer.from(parts[1], "base64url").toString("utf8")
+      ) as { role?: string };
+      return payload?.role === "service_role";
+    } catch {
+      return false;
+    }
+  }
+
+  return false;
+}
+
 export function createSupabaseAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!url || !serviceKey) {
+  if (!url || !serviceKey || !isValidServiceRoleKey(serviceKey)) {
     return null;
   }
 
-  return createClient(url, serviceKey, {
+  return createClient(url, serviceKey.trim(), {
     auth: {
       autoRefreshToken: false,
       persistSession: false,

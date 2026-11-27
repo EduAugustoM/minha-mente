@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
       }
 
       const client =
-        createSupabaseAdminClient() ?? (await createSupabaseServerClient());
+        (await createSupabaseServerClient()) ?? createSupabaseAdminClient();
       if (!client) {
         return NextResponse.json(
           { error: "Cliente Supabase indisponível." },
@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
     }
 
     const client =
-      createSupabaseAdminClient() ?? (await createSupabaseServerClient());
+      (await createSupabaseServerClient()) ?? createSupabaseAdminClient();
     if (!client) {
       return NextResponse.json(
         { error: "Cliente Supabase indisponível." },

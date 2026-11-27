@@ -264,7 +264,7 @@ export async function createCard(input: CreateCardInput): Promise<Card> {
   const newCard = await buildCardPayload(input);
 
   if (isSupabaseConfigured()) {
-    const client = createSupabaseAdminClient() ?? (await createSupabaseServerClient());
+    const client = (await createSupabaseServerClient()) ?? createSupabaseAdminClient();
     if (!client) {
       throw new Error("Cliente Supabase indisponível.");
     }
@@ -321,7 +321,7 @@ export async function createCard(input: CreateCardInput): Promise<Card> {
 
 export async function updateCard(id: string, patch: UpdateCardInput): Promise<Card> {
   if (isSupabaseConfigured()) {
-    const client = createSupabaseAdminClient() ?? (await createSupabaseServerClient());
+    const client = (await createSupabaseServerClient()) ?? createSupabaseAdminClient();
     if (!client) {
       throw new Error("Cliente Supabase indisponível.");
     }
@@ -361,7 +361,7 @@ export async function updateCard(id: string, patch: UpdateCardInput): Promise<Ca
 
 export async function deleteCard(id: string): Promise<void> {
   if (isSupabaseConfigured()) {
-    const client = createSupabaseAdminClient() ?? (await createSupabaseServerClient());
+    const client = (await createSupabaseServerClient()) ?? createSupabaseAdminClient();
     if (!client) {
       throw new Error("Cliente Supabase indisponível.");
     }
