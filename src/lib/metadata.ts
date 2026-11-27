@@ -102,7 +102,7 @@ export function extractYouTubeId(urlString: string): string | null {
 }
 
 export function extractInstagramEmbedUrl(urlString: string): string | null {
-  const match = urlString.match(/instagram\.com\/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/i);
+  const match = urlString.match(/instagram\.com\/(?:reels?|p|tv)\/([A-Za-z0-9_-]+)/i);
   if (!match?.[1]) return null;
   return `https://www.instagram.com/p/${match[1]}/embed/captioned/`;
 }
