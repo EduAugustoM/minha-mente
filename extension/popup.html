@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minha Mente Clipper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-badge">m</span>
+          <span class="brand-name">minha mente</span>
+        </div>
+        <button id="open-app-btn" class="ghost-btn" type="button" title="Abrir Minha Mente">
+          Abrir app ↗
+        </button>
+      </header>
+
+      <!-- Tela de Login -->
+      <section id="login-view" class="panel" hidden>
+        <p class="subtitle">
+          Conecte uma única vez para salvar abas, imagens e prévias 3D direto no seu acervo.
+        </p>
+
+        <form id="login-form" class="stack">
+          <label class="field">
+            <span>URL do App (Vercel ou local)</span>
+            <input
+              id="app-url"
+              type="url"
+              required
+              placeholder="https://minha-mente.vercel.app"
+            />
+          </label>
+
+          <label class="field">
+            <span>E-mail Admin</span>
+            <input
+              id="email"
+              type="email"
+              required
+              placeholder="e.duardoaugusto@hotmail.com"
+            />
+          </label>
+
+          <label class="field">
+            <span>Senha</span>
+            <input
+              id="password"
+              type="password"
+              required
+              placeholder="••••••••"
+            />
+          </label>
+
+          <p id="login-error" class="error" hidden></p>
+
+          <button id="login-btn" class="primary-btn" type="submit">
+            Conectar extensão
+          </button>
+        </form>
+      </section>
+
+      <!-- Tela de Captura -->
+      <section id="clip-view" class="panel" hidden>
+        <div class="preview-wrap">
+          <img id="preview-img" alt="Prévia da aba atual" />
+          <span id="detected-pill" class="pill">Auto</span>
+        </div>
+
+        <label class="field">
+          <span>Título</span>
+          <input id="clip-title" type="text" placeholder="Título do card..." />
+        </label>
+
+        <div class="row">
+          <label class="field half">
+            <span>Bloco</span>
+            <select id="clip-block">
+              <option value="auto">Auto</option>
+              <option value="3d">3D</option>
+              <option value="link">Links</option>
+              <option value="prompt_x">Prompts X</option>
+              <option value="video">Vídeos</option>
+              <option value="image">Imagens</option>
+              <option value="note">Notas</option>
+            </select>
+          </label>
+
+          <label class="field half">
+            <span>Tags</span>
+            <input id="clip-tags" type="text" placeholder="design, 3d" />
+          </label>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="clip-private" type="checkbox" />
+          <span>Salvar como privado</span>
+        </label>
+
+        <p id="clip-status" class="status" hidden></p>
+
+        <div class="actions">
+          <button id="save-btn" class="primary-btn" type="button">
+            Salvar no Minha Mente
+          </button>
+          <button id="record-3d-btn" class="secondary-btn" type="button">
+            Gravar prévia 3D (5s)
+          </button>
+        </div>
+
+        <footer class="footer">
+          <span id="user-email" class="mono"></span>
+          <button id="logout-btn" class="link-btn" type="button">Sair</button>
+        </footer>
+      </section>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

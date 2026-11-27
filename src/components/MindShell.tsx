@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Layers, Loader2, Sparkles, UploadCloud, X } from "lucide-react";
 import type {
   BlockType,
   Card,
@@ -16,6 +17,14 @@ import { MasonryGrid } from "@/components/MasonryGrid";
 import { CardDetailModal } from "@/components/CardDetailModal";
 import { AdminLoginModal } from "@/components/AdminLoginModal";
 import { QuickNoteModal, type QuickNotePayload } from "@/components/QuickNoteModal";
+import { SpacesDrawer } from "@/components/SpacesDrawer";
+import { SerendipityModal } from "@/components/SerendipityModal";
+import { findSameVibeCards } from "@/lib/vibe";
+import {
+  BUILTIN_SPACES,
+  matchesSmartSpace,
+  type SmartSpace,
+} from "@/lib/spaces";
 
 interface MindShellProps {
   initialCards: Card[];
@@ -29,6 +38,8 @@ interface PendingQuickDraft {
   tags?: string[];
   is_private?: boolean;
 }
+
+const CUSTOM_SPACES_KEY = "minha-mente:spaces";
 
 export function MindShell({
   initialCards,
@@ -46,7 +57,13 @@ export function MindShell({
   const [selectedColor, setSelectedColor] = useState<ColorBucket | "">("");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [sort, setSort] = useState<SortOption>("recent");
-  const [shuffleSeed, setShuffleSeed] = useState(0);
+  const [shuffleSeed] = useState(0);
+
+  const [sameVibeSource, setSameVibeSource] = useState<Card | null>(null);
+  const [spacesOpen, setSpacesOpen] = useState(false);
+  const [customSpaces, setCustomSpaces] = useState<SmartSpace[]>([]);
+  const [activeSpace, setActiveSpace] = useState<SmartSpace | null>(null);
+  const [serendipityOpen, setSerendipityOpen] = useState(false);
 
   const [selectedCard, setSelectedCard] = useState<Card | null>(null);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
@@ -59,6 +76,10 @@ export function MindShell({
   }>({ title: "", content: "" });
   const [pendingNoteDraft, setPendingNoteDraft] =
     useState<PendingQuickDraft | null>(null);
+  const [pendingUploadFile, setPendingUploadFile] = useState<File | null>(null);
+
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
+  const [uploadingFile, setUploadingFile] = useState(false);
 
   const [visibleCount, setVisibleCount] = useState(24);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
@@ -70,10 +91,20 @@ export function MindShell({
         setTheme(savedTheme);
         document.documentElement.dataset.theme = savedTheme;
       }
+      const savedSpaces = localStorage.getItem(CUSTOM_SPACES_KEY);
+      if (savedSpaces) {
+        const parsed = JSON.parse(savedSpaces) as SmartSpace[];
+        if (Array.isArray(parsed)) setCustomSpaces(parsed);
+      }
     } catch {
       // ignora
     }
   }, []);
+
+  const allSpaces = useMemo(
+    () => [...BUILTIN_SPACES, ...customSpaces],
+    [customSpaces]
+  );
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -98,6 +129,87 @@ export function MindShell({
     setCards(data.cards);
     setIsAdmin(data.isAdmin);
   }, []);
+
+  const uploadFile = useCallback(async (file: File) => {
+    setUploadingFile(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: fd,
+      });
+      const data = (await res.json()) as { card?: Card; error?: string };
+      if (!res.ok || !data.card) {
+        throw new Error(data.error || "Falha ao enviar arquivo.");
+      }
+      setCards((prev) => [data.card!, ...prev]);
+    } finally {
+      setUploadingFile(false);
+    }
+  }, []);
+
+  // Suporte global a Ctrl+V de imagens e Drag & Drop
+  useEffect(() => {
+    const handlePaste = (e: ClipboardEvent) => {
+      const items = Array.from(e.clipboardData?.items || []);
+      const imageItem = items.find((item) => item.type.startsWith("image/"));
+      if (!imageItem) return;
+      const file = imageItem.getAsFile();
+      if (!file) return;
+      e.preventDefault();
+
+      if (!isAdmin && mode === "supabase") {
+        setPendingUploadFile(file);
+        setLoginReason("Entre com sua conta para salvar a imagem colada.");
+        setAdminModalOpen(true);
+        return;
+      }
+      void uploadFile(file);
+    };
+
+    const handleDragOver = (e: DragEvent) => {
+      if (e.dataTransfer?.types?.includes("Files")) {
+        e.preventDefault();
+        setIsDraggingFile(true);
+      }
+    };
+
+    const handleDragLeave = (e: DragEvent) => {
+      if (e.relatedTarget === null) {
+        setIsDraggingFile(false);
+      }
+    };
+
+    const handleDrop = (e: DragEvent) => {
+      const file = e.dataTransfer?.files?.[0];
+      setIsDraggingFile(false);
+      if (!file) return;
+      if (!file.type.startsWith("image/") && file.type !== "application/pdf") {
+        return;
+      }
+      e.preventDefault();
+
+      if (!isAdmin && mode === "supabase") {
+        setPendingUploadFile(file);
+        setLoginReason("Entre com sua conta para salvar este arquivo.");
+        setAdminModalOpen(true);
+        return;
+      }
+      void uploadFile(file);
+    };
+
+    window.addEventListener("paste", handlePaste);
+    window.addEventListener("dragover", handleDragOver);
+    window.addEventListener("dragleave", handleDragLeave);
+    window.addEventListener("drop", handleDrop);
+    return () => {
+      window.removeEventListener("paste", handlePaste);
+      window.removeEventListener("dragover", handleDragOver);
+      window.removeEventListener("dragleave", handleDragLeave);
+      window.removeEventListener("drop", handleDrop);
+    };
+  }, [isAdmin, mode, uploadFile]);
 
   const countsByBlock = useMemo(() => {
     const counts: Record<BlockType | "all", number> = {
@@ -133,7 +245,15 @@ export function MindShell({
   }, [cards, activeBlock]);
 
   const visibleCards = useMemo(() => {
+    if (sameVibeSource) {
+      return findSameVibeCards(sameVibeSource, cards, 36).map((m) => m.card);
+    }
+
     let list = [...cards];
+
+    if (activeSpace) {
+      list = list.filter((c) => matchesSmartSpace(c, activeSpace));
+    }
 
     if (activeBlock !== "all") {
       list = list.filter((c) => c.block_type === activeBlock);
@@ -193,6 +313,8 @@ export function MindShell({
     return list;
   }, [
     cards,
+    sameVibeSource,
+    activeSpace,
     activeBlock,
     favoritesOnly,
     selectedTag,
@@ -204,7 +326,16 @@ export function MindShell({
 
   useEffect(() => {
     setVisibleCount(24);
-  }, [activeBlock, favoritesOnly, selectedTag, selectedColor, query, sort]);
+  }, [
+    activeBlock,
+    favoritesOnly,
+    selectedTag,
+    selectedColor,
+    query,
+    sort,
+    sameVibeSource,
+    activeSpace,
+  ]);
 
   const renderedCards = useMemo(
     () => visibleCards.slice(0, visibleCount),
@@ -232,7 +363,9 @@ export function MindShell({
       activeBlock !== "all" ||
       selectedTag ||
       selectedColor ||
-      favoritesOnly
+      favoritesOnly ||
+      sameVibeSource ||
+      activeSpace
   );
 
   const clearFilters = () => {
@@ -241,27 +374,46 @@ export function MindShell({
     setSelectedTag("");
     setSelectedColor("");
     setFavoritesOnly(false);
+    setSameVibeSource(null);
+    setActiveSpace(null);
     setSort("recent");
   };
 
   const persistNoteOrLink = useCallback(async (payload: PendingQuickDraft) => {
     const trimmed = payload.content.trim();
-    const isUrl = /^https?:\/\/\S+$/i.test(trimmed);
+    const lines = trimmed
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const allUrls =
+      lines.length > 0 && lines.every((l) => /^https?:\/\/\S+$/i.test(l));
 
-    const requestBody = isUrl
-      ? { quickInput: trimmed }
-      : {
-          block_type: "note" as const,
-          title: payload.title,
-          content: trimmed,
-          tags: payload.tags?.length ? payload.tags : ["nota"],
-          is_private: Boolean(payload.is_private),
-        };
+    if (allUrls) {
+      for (const linkUrl of lines) {
+        const res = await fetch("/api/cards", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ quickInput: linkUrl }),
+        });
+        const data = (await res.json()) as { card?: Card; error?: string };
+        if (!res.ok || !data.card) {
+          throw new Error(data.error || `Falha ao salvar ${linkUrl}`);
+        }
+        setCards((prev) => [data.card!, ...prev]);
+      }
+      return;
+    }
 
     const res = await fetch("/api/cards", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(requestBody),
+      body: JSON.stringify({
+        block_type: "note",
+        title: payload.title,
+        content: trimmed,
+        tags: payload.tags?.length ? payload.tags : ["nota"],
+        is_private: Boolean(payload.is_private),
+      }),
     });
 
     const data = (await res.json()) as { card?: Card; error?: string };
@@ -306,6 +458,13 @@ export function MindShell({
         setQuickNoteDraft({ title: "", content: "" });
       }
     }
+    if (pendingUploadFile) {
+      try {
+        await uploadFile(pendingUploadFile);
+      } finally {
+        setPendingUploadFile(null);
+      }
+    }
     setLoginReason(null);
   };
 
@@ -342,12 +501,54 @@ export function MindShell({
     setSelectedCard(null);
   };
 
-  const handleShuffle = () => {
-    setSort("random");
-    setShuffleSeed((s) => s + 1);
+  const handleCreateCustomSpace = (name: string) => {
+    const nextSpace: SmartSpace = {
+      id: `custom-${Date.now()}`,
+      name,
+      description: [
+        activeBlock !== "all" ? `Bloco: ${activeBlock}` : null,
+        selectedTag ? `#${selectedTag}` : null,
+        selectedColor ? `Cor: ${selectedColor}` : null,
+        query.trim() ? `Busca: "${query.trim()}"` : null,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      block: activeBlock,
+      tagsAny: selectedTag ? [selectedTag] : undefined,
+      color: selectedColor || undefined,
+      query: query.trim() || undefined,
+    };
+
+    const nextList = [...customSpaces, nextSpace];
+    setCustomSpaces(nextList);
+    try {
+      localStorage.setItem(CUSTOM_SPACES_KEY, JSON.stringify(nextList));
+    } catch {
+      // ignora
+    }
+    setActiveSpace(nextSpace);
   };
 
-  const showQuickNoteCard = activeBlock === "all" || activeBlock === "note";
+  const handleDeleteCustomSpace = (id: string) => {
+    const nextList = customSpaces.filter((s) => s.id !== id);
+    setCustomSpaces(nextList);
+    try {
+      localStorage.setItem(CUSTOM_SPACES_KEY, JSON.stringify(nextList));
+    } catch {
+      // ignora
+    }
+    if (activeSpace?.id === id) setActiveSpace(null);
+  };
+
+  const handleStartSameVibe = (card: Card) => {
+    setActiveSpace(null);
+    setSameVibeSource(card);
+  };
+
+  const showQuickNoteCard =
+    !sameVibeSource &&
+    !activeSpace &&
+    (activeBlock === "all" || activeBlock === "note");
 
   return (
     <MotionProvider>
@@ -355,8 +556,9 @@ export function MindShell({
         <LeftRail
           theme={theme}
           onToggleTheme={toggleTheme}
-          onShuffle={handleShuffle}
-          isRandomSort={sort === "random"}
+          onOpenSerendipity={() => setSerendipityOpen(true)}
+          onOpenSpaces={() => setSpacesOpen(true)}
+          hasActiveSpace={Boolean(activeSpace)}
           isAdmin={isAdmin}
           mode={mode}
           onOpenAdmin={() => {
@@ -368,9 +570,16 @@ export function MindShell({
         <main className="mx-auto max-w-[1680px] px-4 sm:px-8 md:pl-22">
           <EditorialHeader
             query={query}
-            onQueryChange={setQuery}
+            onQueryChange={(val) => {
+              setSameVibeSource(null);
+              setQuery(val);
+            }}
             activeBlock={activeBlock}
-            onBlockChange={setActiveBlock}
+            onBlockChange={(blk) => {
+              setSameVibeSource(null);
+              setActiveSpace(null);
+              setActiveBlock(blk);
+            }}
             countsByBlock={countsByBlock}
             mode={mode}
             onOpenQuickNote={() => {
@@ -383,16 +592,73 @@ export function MindShell({
             totalVisible={visibleCards.length}
             availableTags={availableTags}
             selectedTag={selectedTag}
-            onTagChange={setSelectedTag}
+            onTagChange={(t) => {
+              setSameVibeSource(null);
+              setSelectedTag(t);
+            }}
             selectedColor={selectedColor}
-            onColorChange={setSelectedColor}
+            onColorChange={(c) => {
+              setSameVibeSource(null);
+              setSelectedColor(c);
+            }}
             favoritesOnly={favoritesOnly}
-            onToggleFavoritesOnly={() => setFavoritesOnly((f) => !f)}
+            onToggleFavoritesOnly={() => {
+              setSameVibeSource(null);
+              setFavoritesOnly((f) => !f);
+            }}
             sort={sort}
             onSortChange={setSort}
             onClearFilters={clearFilters}
             hasActiveFilters={hasActiveFilters}
           />
+
+          {/* Banner ativo de Same Vibe ou Espaço Inteligente */}
+          {(sameVibeSource || activeSpace || uploadingFile) && (
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-hover)] bg-[var(--bg-surface)] px-4 py-3">
+              {uploadingFile ? (
+                <div className="flex items-center gap-2 text-xs text-[var(--text-primary)]">
+                  <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
+                  <span>Enviando imagem e extraindo cores...</span>
+                </div>
+              ) : sameVibeSource ? (
+                <>
+                  <div className="flex items-center gap-2.5 text-xs">
+                    <Sparkles className="h-4 w-4 text-[#a8b3ff]" />
+                    <span className="text-[var(--text-secondary)]">
+                      Conexões <strong className="text-[var(--text-primary)]">Same Vibe</strong> baseadas em{" "}
+                      <strong className="text-[var(--text-primary)]">{sameVibeSource.title}</strong>
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSameVibeSource(null)}
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] px-3 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  >
+                    <X className="h-3 w-3" />
+                    <span>Sair do Same Vibe</span>
+                  </button>
+                </>
+              ) : activeSpace ? (
+                <>
+                  <div className="flex items-center gap-2.5 text-xs">
+                    <Layers className="h-4 w-4 text-[var(--accent)]" />
+                    <span className="text-[var(--text-secondary)]">
+                      Espaço Inteligente:{" "}
+                      <strong className="text-[var(--text-primary)]">{activeSpace.name}</strong>
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSpace(null)}
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] px-3 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  >
+                    <X className="h-3 w-3" />
+                    <span>Fechar espaço</span>
+                  </button>
+                </>
+              ) : null}
+            </div>
+          )}
 
           {visibleCards.length === 0 && !showQuickNoteCard ? (
             <div className="flex flex-col items-center justify-center py-24 text-center">
@@ -441,6 +707,48 @@ export function MindShell({
           )}
         </main>
 
+        {/* Overlay de Drag & Drop */}
+        {isDraggingFile && (
+          <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md">
+            <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[var(--accent)] bg-[var(--bg-surface)] px-10 py-8 text-center">
+              <UploadCloud className="h-8 w-8 text-[var(--accent)]" />
+              <p className="font-serif-editorial text-2xl text-[var(--text-primary)]">
+                Solte a imagem ou PDF para salvar no Minha Mente
+              </p>
+            </div>
+          </div>
+        )}
+
+        <SpacesDrawer
+          open={spacesOpen}
+          cards={cards}
+          spaces={allSpaces}
+          activeSpaceId={activeSpace?.id ?? null}
+          currentFilterSummary={{
+            block: activeBlock,
+            tag: selectedTag,
+            color: selectedColor,
+            query,
+          }}
+          onSelectSpace={(space) => {
+            setSameVibeSource(null);
+            setActiveSpace(space);
+          }}
+          onCreateSpace={handleCreateCustomSpace}
+          onDeleteSpace={handleDeleteCustomSpace}
+          onClose={() => setSpacesOpen(false)}
+        />
+
+        <SerendipityModal
+          open={serendipityOpen}
+          cards={cards}
+          isAdmin={isAdmin}
+          onClose={() => setSerendipityOpen(false)}
+          onOpenDetail={setSelectedCard}
+          onSameVibe={handleStartSameVibe}
+          onToggleFavorite={handleToggleFavorite}
+        />
+
         <QuickNoteModal
           open={quickNoteModalOpen}
           initialTitle={quickNoteDraft.title}
@@ -452,12 +760,15 @@ export function MindShell({
 
         <CardDetailModal
           card={selectedCard}
+          allCards={cards}
           isAdmin={isAdmin}
           onClose={() => setSelectedCard(null)}
           onRequestLogin={() => {
             setLoginReason("Entre com sua conta para editar este card.");
             setAdminModalOpen(true);
           }}
+          onSameVibe={handleStartSameVibe}
+          onSelectCard={setSelectedCard}
           onUpdate={handleUpdateCard}
           onDelete={handleDeleteCard}
           onFilterByTag={setSelectedTag}

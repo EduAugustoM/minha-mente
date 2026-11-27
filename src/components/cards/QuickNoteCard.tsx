@@ -9,6 +9,16 @@ interface QuickNoteCardProps {
   onExpand: (draft: { title: string; content: string }) => void;
 }
 
+function getLinesIfAllUrls(text: string): string[] | null {
+  const lines = text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (lines.length === 0) return null;
+  const allUrls = lines.every((l) => /^https?:\/\/\S+$/i.test(l));
+  return allUrls ? lines : null;
+}
+
 export function QuickNoteCard({
   isAdmin,
   onSave,
@@ -20,7 +30,8 @@ export function QuickNoteCard({
   const [error, setError] = useState<string | null>(null);
 
   const trimmed = value.trim();
-  const isUrl = /^https?:\/\/\S+$/i.test(trimmed);
+  const urlList = getLinesIfAllUrls(trimmed);
+  const urlCount = urlList?.length ?? 0;
 
   const handleSubmit = async () => {
     if (!trimmed || saving) return;
@@ -28,7 +39,7 @@ export function QuickNoteCard({
     setError(null);
     try {
       await onSave({
-        title: !isUrl && title.trim() ? title.trim() : undefined,
+        title: !urlList && title.trim() ? title.trim() : undefined,
         content: trimmed,
       });
       setTitle("");
@@ -49,10 +60,10 @@ export function QuickNoteCard({
           </span>
 
           <div className="flex items-center gap-1.5">
-            {isUrl && (
+            {urlCount > 0 && (
               <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] text-[var(--accent)]">
                 <Link2 className="h-2.5 w-2.5" />
-                Link
+                {urlCount > 1 ? `${urlCount} links` : "Link"}
               </span>
             )}
             <button
@@ -67,7 +78,7 @@ export function QuickNoteCard({
           </div>
         </div>
 
-        {!isUrl && (
+        {!urlList && (
           <input
             type="text"
             value={title}
@@ -84,12 +95,12 @@ export function QuickNoteCard({
             if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
               e.preventDefault();
               handleSubmit();
-            } else if (isUrl && e.key === "Enter" && !e.shiftKey) {
+            } else if (urlCount === 1 && e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
               handleSubmit();
             }
           }}
-          placeholder="Escreva uma nota ou cole um link..."
+          placeholder="Escreva uma nota, cole links (1 por linha) ou Ctrl+V em imagens..."
           rows={4}
           className="font-mono-code w-full resize-none bg-transparent text-[13px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
         />
@@ -99,7 +110,9 @@ export function QuickNoteCard({
         <span className="truncate text-[11px] text-[var(--text-tertiary)]">
           {error ? (
             <span className="text-red-400">{error}</span>
-          ) : isUrl ? (
+          ) : urlCount > 1 ? (
+            `Salvar ${urlCount} links`
+          ) : urlCount === 1 ? (
             "Enter para salvar"
           ) : (
             "Ctrl+Enter"

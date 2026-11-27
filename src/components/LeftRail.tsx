@@ -2,11 +2,12 @@
 
 import React from "react";
 import {
+  Layers,
   Lock,
   Moon,
   Pause,
   Play,
-  Shuffle,
+  Sparkles,
   Sun,
   Unlock,
 } from "lucide-react";
@@ -15,8 +16,9 @@ import { useMotion } from "@/components/MotionContext";
 interface LeftRailProps {
   theme: "dark" | "light";
   onToggleTheme: () => void;
-  onShuffle: () => void;
-  isRandomSort: boolean;
+  onOpenSerendipity: () => void;
+  onOpenSpaces: () => void;
+  hasActiveSpace: boolean;
   isAdmin: boolean;
   mode: "supabase" | "local";
   onOpenAdmin: () => void;
@@ -25,8 +27,9 @@ interface LeftRailProps {
 export function LeftRail({
   theme,
   onToggleTheme,
-  onShuffle,
-  isRandomSort,
+  onOpenSerendipity,
+  onOpenSpaces,
+  hasActiveSpace,
   isAdmin,
   mode,
   onOpenAdmin,
@@ -61,6 +64,29 @@ export function LeftRail({
         <div className="flex flex-col items-center gap-2.5">
           <button
             type="button"
+            onClick={onOpenSpaces}
+            title="Espaços Inteligentes"
+            aria-pressed={hasActiveSpace}
+            className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+              hasActiveSpace
+                ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                : "text-[var(--text-tertiary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            <Layers className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenSerendipity}
+            title="Serendipidade — redescobrir referências"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-tertiary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--accent)]"
+          >
+            <Sparkles className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
             onClick={toggleMotion}
             title={
               motionEnabled
@@ -74,27 +100,19 @@ export function LeftRail({
                 : "text-[var(--text-tertiary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
             }`}
           >
-            {motionEnabled ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-          </button>
-
-          <button
-            type="button"
-            onClick={onShuffle}
-            title="Serendipidade — embaralhar descobertas"
-            aria-pressed={isRandomSort}
-            className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
-              isRandomSort
-                ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                : "text-[var(--text-tertiary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            <Shuffle className="h-4 w-4" />
+            {motionEnabled ? (
+              <Pause className="h-4 w-4" />
+            ) : (
+              <Play className="h-4 w-4" />
+            )}
           </button>
 
           <button
             type="button"
             onClick={onToggleTheme}
-            title={theme === "dark" ? "Mudar para modo claro" : "Mudar para modo escuro"}
+            title={
+              theme === "dark" ? "Mudar para modo claro" : "Mudar para modo escuro"
+            }
             className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-tertiary)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
           >
             {theme === "dark" ? (
@@ -120,7 +138,11 @@ export function LeftRail({
                 : "text-[var(--text-tertiary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
             }`}
           >
-            {isAdmin ? <Unlock className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
+            {isAdmin ? (
+              <Unlock className="h-4 w-4" />
+            ) : (
+              <Lock className="h-4 w-4" />
+            )}
           </button>
         </div>
       </aside>
@@ -129,23 +151,35 @@ export function LeftRail({
       <div className="fixed inset-x-0 bottom-3 z-30 mx-auto flex w-fit items-center gap-1 rounded-full border border-[var(--border-hover)] bg-[var(--bg-elevated)] px-3 py-1.5 shadow-xl backdrop-blur-xl md:hidden">
         <button
           type="button"
+          onClick={onOpenSpaces}
+          aria-label="Espaços Inteligentes"
+          className={`flex h-8 w-8 items-center justify-center rounded-full ${
+            hasActiveSpace ? "text-[var(--accent)]" : "text-[var(--text-secondary)]"
+          }`}
+        >
+          <Layers className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={onOpenSerendipity}
+          aria-label="Serendipidade"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)]"
+        >
+          <Sparkles className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
           onClick={toggleMotion}
           aria-label="Alternar prévias em movimento"
           className={`flex h-8 w-8 items-center justify-center rounded-full ${
             motionEnabled ? "text-[var(--accent)]" : "text-[var(--text-secondary)]"
           }`}
         >
-          {motionEnabled ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        </button>
-        <button
-          type="button"
-          onClick={onShuffle}
-          aria-label="Embaralhar cards"
-          className={`flex h-8 w-8 items-center justify-center rounded-full ${
-            isRandomSort ? "text-[var(--accent)]" : "text-[var(--text-secondary)]"
-          }`}
-        >
-          <Shuffle className="h-4 w-4" />
+          {motionEnabled ? (
+            <Pause className="h-4 w-4" />
+          ) : (
+            <Play className="h-4 w-4" />
+          )}
         </button>
         <button
           type="button"
@@ -153,7 +187,11 @@ export function LeftRail({
           aria-label="Alternar tema"
           className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)]"
         >
-          {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          {theme === "dark" ? (
+            <Sun className="h-4 w-4" />
+          ) : (
+            <Moon className="h-4 w-4" />
+          )}
         </button>
         <button
           type="button"
@@ -163,7 +201,11 @@ export function LeftRail({
             isAdmin ? "text-emerald-400" : "text-[var(--text-secondary)]"
           }`}
         >
-          {isAdmin ? <Unlock className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
+          {isAdmin ? (
+            <Unlock className="h-4 w-4" />
+          ) : (
+            <Lock className="h-4 w-4" />
+          )}
         </button>
       </div>
     </>
